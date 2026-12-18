@@ -20,17 +20,35 @@ def publish_local():
         target = ROOT / "reports" / source
         target.parent.mkdir(exist_ok=True, parents=True)
         shutil.copyfile(ROOT / "data" / source, target)
+    from performance import export
+
+    export()
 
 
 def explore(st):
     import pandas as pd
     import plotly.graph_objects as go
 
-    st.caption("QUANT LAB     /     RESEARCH     ·     DEC 2023 – DEC 2026")
-    st.title("What survived the backtest?")
-    st.write("Compare forecasts, execution costs and portfolio risk across 753 holding intervals.")
-    topic = st.selectbox("Experiment", list(FILES), index=1)
+    from performance import forecast, portfolio
+
+    st.caption("QUANT LAB   /   BACKTESTS     •     11 DEC 2023 – 11 DEC 2026")
+    topic = st.selectbox("Experiment", list(FILES), index=3)
     df = pd.read_csv(ROOT / "reports" / FILES[topic], index_col=0)
+    st.title(
+        {
+            "Portfolios": "Portfolio performance",
+            "Boosting": "Can models beat the baseline?",
+            "Costs": "The cost of trading",
+            "Trading rules": "Does trading less help?",
+            "Seven assets": "Does the rule work on other assets?",
+            "Regimes": "Timing market exposure",
+            "Pairs": "Which pairs qualified?",
+        }[topic]
+    )
+    if topic == "Portfolios":
+        portfolio(st, df)
+    if topic == "Boosting":
+        forecast(st, df)
     choice = {
         "Trading rules": ("Net", "Gross", "Worst drawdown", "Orders"),
         "Costs": ("CostDrag", "Gross", "Net", "Orders", "Sharpe"),
@@ -49,7 +67,7 @@ def explore(st):
         "Regimes": "Matched rows hold each model’s average historical exposure constant. They use hindsight and serve only as diagnostics.",
         "Pairs": "The screened account stayed in cash. Example trades ignore qualification. SPY carries different market exposure.",
     }[topic]
-    st.info(note)
+    st.caption(note)
     metric = st.radio("Chart measure", choice, horizontal=True)
     raw = {
         "Brier",
@@ -68,7 +86,11 @@ def explore(st):
         "p",
         "Turnover",
     }
-    values = df[metric].dropna().sort_values()
+    values = (
+        df[metric].dropna().sort_values(ascending=metric not in ("Brier", "CostDrag", "CVaR95"))
+    )
+    if topic == "Boosting":
+        st.caption("The selected model is blue. The historical baseline is gold.")
     fmt = ".4f" if metric in raw else ".2%"
     if metric == "Orders":
         fmt = ".0f"
@@ -79,7 +101,16 @@ def explore(st):
             y=values.index,
             x=values,
             orientation="h",
-            marker_color=["#b65b31" if x < 0 else "#08776c" for x in values],
+            marker_color=[
+                "#3858ae"
+                if topic == "Boosting" and k == st.session_state.get("forecast_pick")
+                else "#b17a17"
+                if k == "Prior up rate"
+                else "#b65b31"
+                if x < 0
+                else "#08776c"
+                for k, x in values.items()
+            ],
             texttemplate="%{x:" + fmt + "}",
             textposition="outside",
             cliponaxis=False,
@@ -99,10 +130,14 @@ def explore(st):
     )
     st.plotly_chart(fig, theme=None, config={"displayModeBar": False})
     st.caption(
-        "Rates are cumulative unless labelled as volatility. Drawdown is the worst decline from a prior peak. Lower probability error is better."
+        "Net and gross returns cover the full test period. Volatility is annualized. Drawdown measures the decline from a previous peak."
     )
+    formats = {k: "{:.4f}" if k in raw or k == "Log loss" else "{:.2%}" for k in df}
+    formats.update({k: "{:,.0f}" for k in df if k in ("Orders", "TN", "TP", "FN", "FP")})
+    if "Final USD" in df:
+        formats["Final USD"] = "${:,.2f}"
     st.dataframe(
-        df.style.format({k: "{:.4f}" if k in raw else "{:.2%}" for k in df}, na_rep="—"),
+        df.style.format(formats, na_rep="—"),
         width="stretch",
     )
     st.download_button("Download results", df.to_csv(), topic + ".csv", "text/csv")

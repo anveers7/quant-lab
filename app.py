@@ -473,12 +473,18 @@ def rules():
 
 
 def main():
-    st.set_page_config(page_title="Quant Lab", layout="wide")
+    st.set_page_config(
+        page_title="Quant Lab",
+        layout="wide",
+        initial_sidebar_state="expanded"
+        if (ROOT / "data/phase9_results/daily.csv").exists()
+        else "collapsed",
+    )
     st.markdown(
-        """<style>.block-container{padding-top:3.5rem;max-width:1420px}
-    [data-testid="stSidebar"]{background:#edf3f5}
-    [data-testid="stMetricValue"]{color:#00685d;font-weight:620}
-    h1,h2,h3{letter-spacing:-.035em;color:#152e44}</style>""",
+        """<style>.block-container{padding-top:4rem;max-width:1160px}
+    [data-testid="stSidebar"]{background:rgba(78,142,152,.08)}
+    [data-testid="stMetricValue"]{font-weight:620;font-variant-numeric:tabular-nums}
+    h1,h2,h3{letter-spacing:-.035em}</style>""",
         unsafe_allow_html=True,
     )
     from summary import explore
@@ -492,7 +498,15 @@ def main():
     with st.sidebar:
         st.title("Quant Lab")
         st.caption("QUANTITATIVE RESEARCH")
-        page = st.radio("Workspace", pages, label_visibility="collapsed")
+        if len(pages) == 1:
+            st.caption("753 holding intervals · 7 experiments")
+            st.markdown("[Source and methods](https://github.com/anveers7/quant-lab)")
+            st.caption("Historical simulation · No live orders")
+        page = (
+            st.radio("Workspace", pages, label_visibility="collapsed")
+            if len(pages) > 1
+            else "Research"
+        )
         st.divider()
         capital = (
             st.number_input("Starting capital · USD", 100, 100000000, 10000, 100)
@@ -504,7 +518,8 @@ def main():
             if page in ("Portfolio", "Risk", "Allocation")
             else None
         )
-        st.caption("Local simulation · No live orders")
+        if len(pages) > 1:
+            st.caption("Local simulation · No live orders")
     if page == "Research":
         explore(st)
         return

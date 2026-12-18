@@ -12,6 +12,10 @@ The index excludes dividends. The seven security tests use adjusted prices and r
 
 ## Explore the evidence
 
+Start with **Portfolios** to compare three allocations against SPY. Set a hypothetical USD balance and switch between monthly equity and the deepest daily drawdown in each month. The first and last months are partial. The chart uses [monthly summaries](reports/phase9_results/monthly.csv) derived from the simulation. The full-period statistics use daily returns.
+
+In **Boosting**, select a model to compare its probability error, accuracy and net return against the historical up-day rate.
+
 Use Python 3.13. From the project root on macOS run
 
 ```bash
