@@ -57,3 +57,54 @@ class DashboardTests(unittest.TestCase):
         app.main.selectbox[1].set_value("Decision tree").run()
         self.assertFalse(app.exception)
         self.assertEqual(app.metric[0].value, "0.2528")
+
+
+class MarketTests(unittest.TestCase):
+    @staticmethod
+    def sample():
+        dates = pd.bdate_range("2026-01-05", periods=85)
+        rows = [
+            {"d": str(d.date()), "FXUSDCAD": {"v": str(1 + i / 1000)}} for i, d in enumerate(dates)
+        ]
+        return dates, rows
+
+    def test_signal_and_staleness(self):
+        from market_watch import indicators, signal
+
+        dates, rows = self.sample()
+        today = dates[-1].date()
+        df = indicators(rows[::-1], "FXUSDCAD", today)
+        self.assertAlmostEqual(df.MA20.iloc[-1], 1.0745)
+        self.assertEqual(signal(df, today), ("Long", None))
+        self.assertEqual(signal(df, today + pd.Timedelta(days=5)), ("Paused", None))
+        for row in rows[-18:]:
+            row["FXUSDCAD"]["v"] = "0.8"
+        state, change = signal(indicators(rows, "FXUSDCAD", today), today)
+        self.assertEqual(state, "Flat")
+        self.assertTrue(dates[-18].date() <= change <= today)
+
+    def test_invalid_data(self):
+        from market_watch import indicators
+
+        dates, rows = self.sample()
+        for bad in [
+            rows[:50],
+            rows + [rows[-1]],
+            rows[:15] + rows[30:],
+            rows[:-1] + [dict(rows[-1], FXUSDCAD={"v": "nan"})],
+        ]:
+            with self.assertRaises(ValueError):
+                indicators(bad, "FXUSDCAD", dates[-1].date())
+        with self.assertRaises(ValueError):
+            indicators(rows, "FXUSDCAD", dates[-2].date())
+
+    def test_outage(self):
+        from unittest.mock import patch
+
+        import requests
+
+        with patch("market_watch.fetch", side_effect=requests.Timeout()):
+            a = AppTest.from_string("from market_watch import show; show()").run()
+            self.assertFalse(a.exception)
+            self.assertIn("Signal paused", a.warning[0].value)
+            self.assertFalse(a.metric)

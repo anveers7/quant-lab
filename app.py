@@ -521,7 +521,18 @@ def main():
         if len(pages) > 1:
             st.caption("Local simulation · No live orders")
     if page == "Research":
-        explore(st)
+        view = st.segmented_control(
+            "Dashboard",
+            ["Backtests", "Market watch"],
+            default="Backtests",
+            label_visibility="collapsed",
+        )
+        if view == "Market watch":
+            from market_watch import show
+
+            show()
+        else:
+            explore(st)
         return
     if page == "Paper trading":
         st.caption("QUANT LAB    /    SIMULATION ONLY")

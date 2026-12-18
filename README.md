@@ -10,6 +10,12 @@ A decision tree trained on the S&P 500 price index made 165 orders in three year
 
 The index excludes dividends. The seven security tests use adjusted prices and refit the model on each asset. They share market dates and several holdings. This comparison tests transfer across assets, with no claim of independent confirmation.
 
+## Market watch
+
+Choose **Market watch** above the experiments. The [TradingView](https://www.tradingview.com/) chart covers the seven research tickers. Quotes can be delayed. The embedded chart loads in the browser and sends no prices to the Python strategy.
+
+The separate currency panel checks [Bank of Canada daily rates](https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates/) every five minutes while open. It uses up to 120 observations per pair. A simulated long position requires the trailing 20-observation mean to exceed the 50-observation mean. Otherwise the rule stays flat. A missing feed, failed validation or observation older than four calendar days pauses the signal. No orders are submitted. No background job or API key is needed. Historical reports stay fixed.
+
 ## Explore the evidence
 
 Start with **Portfolios** to compare three allocations against SPY. Set a hypothetical USD balance and switch between monthly equity and the deepest daily drawdown in each month. The first and last months are partial. The chart uses [monthly summaries](reports/phase9_results/monthly.csv) derived from the simulation. The full-period statistics use daily returns.
