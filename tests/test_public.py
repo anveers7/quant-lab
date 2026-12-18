@@ -108,3 +108,65 @@ class MarketTests(unittest.TestCase):
             self.assertFalse(a.exception)
             self.assertIn("Signal paused", a.warning[0].value)
             self.assertFalse(a.metric)
+
+
+class DirectionTests(unittest.TestCase):
+    def test_dates_and_labels(self):
+        import direction
+
+        series = pd.Series(
+            range(1, 101), index=pd.bdate_range("2024-01-01", periods=100), dtype=float
+        )
+        x, y = direction.features(series)
+        series.iloc[-1] = 1
+        changed, labels = direction.features(series)
+        pd.testing.assert_frame_equal(x.iloc[:-1], changed.iloc[:-1])
+        self.assertTrue(pd.isna(labels.iloc[-1]))
+        self.assertEqual((y.iloc[-2], labels.iloc[-2]), (1, 0))
+        with self.assertRaises(ValueError):
+            direction.features(series[::-1])
+
+    def test_rolling_fit(self):
+        import direction
+        import numpy as np
+
+        series = pd.Series(
+            100 + np.sin(np.arange(340)), index=pd.bdate_range("2022-01-01", periods=340)
+        )
+        x, y = direction.features(series)
+        ref = direction.predict(x, y, 260, 270)
+        y.iloc[260:] = 0
+        pd.testing.assert_frame_equal(ref, direction.predict(x, y, 260, 270))
+        self.assertAlmostEqual(ref[direction.BASE].iloc[0], y.iloc[:260].mean())
+
+    def test_score_table(self):
+        import direction
+
+        import predictions
+
+        scores = pd.read_csv(predictions.PATH)
+        self.assertEqual(set(scores.Ticker), set(direction.TICKERS))
+        self.assertEqual(len(scores), 28)
+        for _, rows in scores.groupby("Ticker"):
+            self.assertEqual(set(rows.Model), set(direction.MODELS + [direction.BASE]))
+        self.assertTrue(scores.Up.between(0, 1).all())
+        self.assertTrue((scores.Sessions == 504).all())
+        self.assertTrue(
+            (scores.filter(regex="^Block").mean(axis=1) - scores.Accuracy).abs().max() < 1e-8
+        )
+        self.assertEqual(predictions.stance(0.55, 55), "Long")
+        self.assertEqual(predictions.stance(0.549, 55), "Flat")
+
+    def test_predictions_page(self):
+        a = AppTest.from_string("from predictions import show; show()", default_timeout=30).run()
+        self.assertFalse(a.exception)
+        a.selectbox[0].set_value("Random forest").run()
+        a.slider[0].set_value(65).run()
+        self.assertFalse(a.exception)
+        self.assertEqual(len(a.dataframe[0].value), 4)
+        self.assertEqual(
+            a.metric[3].value,
+            "Long"
+            if a.dataframe[0].value.loc["Random forest", "Snapshot P(up)"] >= 0.65
+            else "Flat",
+        )

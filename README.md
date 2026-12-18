@@ -10,6 +10,14 @@ A decision tree trained on the S&P 500 price index made 165 orders in three year
 
 The index excludes dividends. The seven security tests use adjusted prices and refit the model on each asset. They share market dates and several holdings. This comparison tests transfer across assets, with no claim of independent confirmation.
 
+## Predictions
+
+Select **Predictions** to compare logistic regression, random forest and XGBoost for each of the seven securities. This is a historical next-session forecast from the December 16, 2026 close. Market watch does not update it. The threshold slider changes the hypothetical long or flat position only.
+
+Eight consecutive 63-session test blocks cover 504 outcomes per security. Each block uses only labels known by its first close. The baseline predicts the expanding training sample’s up-day frequency. Of 21 model and security combinations, four improved on its Brier score (mean squared probability error). Three were on AAPL and one on GLD. These exploratory results do not establish profitability.
+
+To regenerate [the summary](reports/direction.csv), supply a private `data/replay.csv` with Date and the seven adjusted-close columns described in [Reproduction](docs/reproduction.md), ordered oldest first. Run `python run.py predict` with the pinned dependencies. Keep raw inputs out of Git. The script uses the latest 504 known outcomes and leaves the last forecast unscored.
+
 ## Market watch
 
 Choose **Market watch** above the experiments. The [TradingView](https://www.tradingview.com/) chart covers the seven research tickers. Quotes can be delayed. The embedded chart loads in the browser and sends no prices to the Python strategy.

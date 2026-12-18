@@ -43,9 +43,14 @@ def execute(*args):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "task", choices=["build", "test", "smoke", "verify"], nargs="?", default="build"
+        "task", choices=["build", "test", "smoke", "verify", "predict"], nargs="?", default="build"
     )
     task = parser.parse_args().task
+    if task == "predict":
+        if not (DATA / "replay.csv").exists():
+            raise SystemExit("Missing data/replay.csv. See README.md.")
+        execute("research/direction.py")
+        return
     if task == "smoke":
         execute("-m", "unittest", "discover", "-s", "tests", "-p", "test_public.py")
         return
