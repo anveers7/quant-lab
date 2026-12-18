@@ -1,5 +1,7 @@
 # Quant Lab
 
+[Open the interactive dashboard](https://anveers7-quant-lab.streamlit.app/) · Explore seven historical experiments in your browser.
+
 **Does trading less improve a machine learning strategy after costs?**
 
 A decision tree trained on the S&P 500 price index made 165 orders in three years. Requiring five sessions between entry and the earliest sale cut that count to 109. Net return rose from 43.68% to 54.94%. The apparently promising rule beat buy-and-hold on just **one of seven** separately tested securities.
