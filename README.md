@@ -1,2 +1,52 @@
-# quant-lab
-Walk-forward trading research in Python with machine learning, portfolio optimization, risk analysis and a Streamlit dashboard.
+# Quant Lab
+
+**Does trading less improve a machine learning strategy after costs?**
+
+A decision tree trained on the S&P 500 price index made 165 orders in three years. Requiring five sessions between entry and the earliest sale cut that count to 109. Net return rose from 43.68% to 54.94%. The apparently promising rule beat buy-and-hold on just **one of seven** separately tested securities.
+
+![Each asset compared against its own buy-and-hold return](docs/cross_asset.png)
+
+The index excludes dividends. The seven security tests use adjusted prices and refit the model on each asset. They share market dates and several holdings. This comparison tests transfer across assets, with no claim of independent confirmation.
+
+## Explore the evidence
+
+Use Python 3.13. From the project root on macOS run
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python app.py
+```
+
+In PyCharm, select the project interpreter and run **app.py**. The public version opens seven research comparisons using the included summary tables. The full local edition also includes portfolio, market, allocation, model, risk and simulated trading views.
+
+1. Choose **Trading rules** and compare gross and net results. The five-session rule beat buy-and-hold in only the middle of three evaluation blocks.
+2. Switch to **Seven assets**. Inspect the return gap against each asset’s own benchmark.
+3. Open **Boosting**. Compare Brier scores against the historical frequency of positive days. Lower is better.
+4. In **Pairs**, compare the screened strategy and the illustrative trade, then inspect each block’s adjusted p-values.
+
+## What the experiments found
+
+| Question | Observed result | Evidence |
+|---|---|---|
+| Did any boosted model improve the probability baseline? | All eight had higher mean squared probability error than the historical up rate. | [Forecast scores](reports/boosting/metrics.csv) |
+| Did volatility timing help? | Each of three dynamic rules trailed its retrospective exposure-matched control in return. | [Regime tests](reports/regimes/metrics.csv) |
+| Which allocation limited drawdown? | Minimum variance fell 8.93% from peak to trough versus 18.76% for SPY. | [Risk metrics](reports/phase9_results/metrics.csv) |
+| Which pairs qualified? | None of 63 pair-window tests passed the corrected screen. The strategy held cash. | [Screen](reports/pairs/screen.csv) |
+
+The common evaluation window covers 753 close-to-close intervals from December 11, 2023 through December 11, 2026. It was reused during development. Results are exploratory. The paper ledger is separate, and this software cannot place brokerage orders.
+
+## Project map
+
+| Location | Purpose |
+|---|---|
+| [app.py](app.py) and [summary.py](summary.py) | Streamlit, Plotly and the explicit summary export list |
+| [research](research) | Baselines, feature engineering, forecasting, portfolio construction, regimes and pairs |
+| [tests](tests) | Date alignment, information leakage, costs, risk constraints, app controls and ledger safety |
+| [run.py](run.py) | Rebuild and test commands |
+| [paper.py](paper.py), [daily.py](daily.py), [schedule_mac.py](schedule_mac.py) | Local virtual ledger and optional macOS job |
+| [Methods](docs/methods.md) | Mathematical definitions, assumptions and model limitations |
+| [Reproduction](docs/reproduction.md) | Inputs, PyCharm instructions, verification and publication boundaries |
+
+Run `python run.py smoke` to test the public edition. The full edition also supports `python run.py verify`, `python run.py build` and `python run.py test`. No API keys are required.

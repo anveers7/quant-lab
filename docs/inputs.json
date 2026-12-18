@@ -1,0 +1,11 @@
+{
+  "SP500.csv": "cd00d7ea62e190702b45c006879e56c77e4aa45378a2b1f4c07a3b3034bd8afa",
+  "replay.csv": "5ba934cfccaf7f2f5bd3757255e53e58c376efd003b107f3b485ea824cf15517",
+  "phase7_prices/AAPL.csv": "b91e3516027bf726d6ccd750c16bba199ec4a550c9190c9fd1057ec41001810c",
+  "phase7_prices/GLD.csv": "f95dcce771bf1a39999a8fc9ba4fabb19c802e5a47e502f65ebbf27a85a9f344",
+  "phase7_prices/MSFT.csv": "59be7f9d8c23cdeaefc5f44d79e664e60a445ddccae71a39ea3a94757ccd4adc",
+  "phase7_prices/NVDA.csv": "7e23fdeaecd9ed5095f2d19ad88ac56d7c36bed525067b5a98ca45884c925aad",
+  "phase7_prices/QQQ.csv": "dcf8b074214ef47a16176984ad3d4a78f8346bc20caa550776f5864abc9e40b1",
+  "phase7_prices/SPY.csv": "b7a0675f35050f987ddf97c98fe3da17675df5d315e0a3e15d57c2bb56f88e62",
+  "phase7_prices/TLT.csv": "60e1047c6014c5f2726bd33ff287b47b3d3ec053f40d36a0f67a7f366ae34699"
+}
