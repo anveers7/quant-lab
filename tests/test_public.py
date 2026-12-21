@@ -460,3 +460,76 @@ class StudyTests(unittest.TestCase):
         a.main.radio[0].set_value("Trading costs").run()
         self.assertFalse(a.exception)
         self.assertEqual(len(a.metric), 3)
+
+
+class TradeStudyTests(unittest.TestCase):
+    def test_filter_timing(self):
+        import numpy as np
+
+        from strategy_study import WARM, eligible, expected_net
+
+        scores = np.full((WARM + 10, 1), 0.57)
+        prices = np.full_like(scores, 100.0)
+        closes = prices.copy()
+        closes[WARM:] = 150
+        edge = expected_net(scores, closes, prices, 5)
+        self.assertAlmostEqual(edge[0, 0], -0.001)
+        self.assertGreater(edge[1, 0], 0)
+        probs = np.array([[[0.49, 0.61, 0.61]]])
+        self.assertTrue(eligible(probs, 55, False, -1, edge[:1]).item())
+        self.assertFalse(eligible(probs, 55, True, -1, edge[:1]).item())
+        self.assertFalse(eligible(probs, 55, False, 0, edge[:1]).item())
+        scores[WARM:] = 0.8
+        self.assertTrue(np.isnan(expected_net(scores, closes, prices, 5)[0, 0]))
+
+    def test_nonoverlapping_baskets_and_exit(self):
+        import numpy as np
+
+        from strategy_study import replay
+
+        dates = pd.bdate_range("2025-01-06", periods=5)
+        opens = np.full((5, 1), 100.0)
+        closes = opens.copy()
+        closes[2] = 110
+        ok = np.ones_like(opens, dtype=bool)
+        result = replay(dates, ok, closes, opens, closes / opens, 3)
+        self.assertEqual(result["Trades"], 1)
+        self.assertEqual(result["Fees"], 2.10)
+        self.assertAlmostEqual(result["Net"], 0.01979)
+        closes[0] = 40
+        opens[1] = 35
+        result = replay(dates, ok, closes, opens, closes / opens, 3)
+        self.assertEqual(result["Halt"], "2025-01-06")
+        self.assertEqual(result["Trades"], 1)
+        self.assertAlmostEqual(result["Gross"], -1300.0)
+
+    def test_selection_and_baseline(self):
+        import json
+
+        import risk_study
+        from strategy_study import REPORT, select_rule
+
+        data = pd.read_csv(REPORT)
+        self.assertEqual(len(data), 162)
+        first = data[data.Window == "Selection"]
+        self.assertEqual(data[data.Selected].ID.tolist(), [select_rule(first)] * 3)
+        self.assertLess(first.End.max(), data[data.Window == "Evaluation"].Start.min())
+        base = data[(data.Window == "Full") & (data.ID == 0)].iloc[0]
+        ref = json.loads(risk_study.REPORT.read_text())["Results"][0]
+        for field in ["Trades", "Fees", "Net", "Drawdown"]:
+            self.assertAlmostEqual(base[field], ref[field])
+        self.assertLess((data.Net * 10000 - data.Gross + data.Fees).abs().max(), 0.0001)
+
+    def test_interactive_trade_study(self):
+        a = AppTest.from_file(str(summary.ROOT / "app.py"), default_timeout=40).run()
+        a.main.segmented_control[0].set_value("Trade study").run()
+        self.assertFalse(a.exception)
+        self.assertEqual(len(a.metric), 4)
+        a.toggle[0].set_value(True).run()
+        a.selectbox[1].set_value(1)
+        a.selectbox[2].set_value("No").run()
+        self.assertFalse(a.exception)
+        self.assertEqual(a.dataframe[0].value.Net.nunique(), 1)
+        a.selectbox[3].set_value("10 bp")
+        a.main.radio[0].set_value("Full").run()
+        self.assertFalse(a.exception)

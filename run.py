@@ -46,11 +46,24 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "task",
-        choices=["build", "test", "smoke", "verify", "predict", "forward", "risk", "study"],
+        choices=[
+            "build",
+            "test",
+            "smoke",
+            "verify",
+            "predict",
+            "forward",
+            "risk",
+            "study",
+            "strategies",
+        ],
         nargs="?",
         default="build",
     )
     task = parser.parse_args().task
+    if task == "strategies":
+        execute("strategy_study.py")
+        return
     if task == "study":
         execute("model_study.py")
         return

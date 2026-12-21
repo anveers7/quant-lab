@@ -10,6 +10,16 @@ A decision tree trained on the S&P 500 price index made 165 orders in three year
 
 The index excludes dividends. The seven security tests use adjusted prices and refit the model on each asset. They share market dates and several holdings. This comparison tests transfer across assets, with no claim of independent confirmation.
 
+## Trade study
+
+**Does trading less help after fees?** In the second 252-session window the chosen five-session rule cut trades from 481 to 115 and fees from $904.90 to $224.34. Its gross P&L fell from $24.85 to −$370.04. The resulting net loss was $594.38 versus $880.05 for daily trading. Both reached the 10% closing drawdown halt. The forward account is unchanged.
+
+[All 54 combinations](reports/strategies.csv) vary the ensemble entry threshold (55%, 58%, 60%), holding period (1, 3, 5 sessions), agreement (optional individual probabilities above 50%) and minimum net return estimate (off, 0 or 10 basis points). The return estimate uses only completed examples in the prior 252 sessions for the same ticker, holding period and ensemble probability within 2.5 percentage points. Fewer than 15 matches disqualify an entry when filtering. Estimated returns deduct both fees. The prediction target remains next-session direction.
+
+The first 252 sessions select the highest net return with at least 30 round trips, breaking ties by shallower drawdown then lower rule ID. Evaluation resets to $10,000 on December 18, 2025. The separate full replay has no reset. The selection is frozen for evaluation, but these dates were explored in earlier studies. Do not treat the best result found by browsing evaluation as independent evidence.
+
+Baskets enter at the next open and exit at the close of session 1, 3 or 5. No additional entries occur during a hold. Entry limits are 20% per security and 80% overall. Positions drift between open and exit. Adjusted multi-session returns include overnight exposure. A 10% closing drawdown halts further entries and exits remaining positions at the next open. Incomplete holds at window ends are skipped. Costs are 0.05% per side with zero cash interest, no spread, taxes or slippage. Run `python run.py strategies` with the same private Risk lab cache to reproduce the study.
+
 ## Model study
 
 Open **Model study** for [historical comparisons](reports/model_study.json) over the 504 Risk lab sessions. The historical up rate had a lower pooled Brier error (0.24948) than the tuned logistic model (0.25315), its calibrated version (0.25178) and the Phase 23 ensemble (0.25126). The original equal-sizing ensemble generated $697.77 before fees on its realized trades. Costs of $1,441.69 left a $743.92 loss. The trading simulation misses overnight moves included in the forecast target.
