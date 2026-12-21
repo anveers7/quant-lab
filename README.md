@@ -10,6 +10,19 @@ A decision tree trained on the S&P 500 price index made 165 orders in three year
 
 The index excludes dividends. The seven security tests use adjusted prices and refit the model on each asset. They share market dates and several holdings. This comparison tests transfer across assets, with no claim of independent confirmation.
 
+## Risk lab
+
+The [16 historical scenarios](reports/risk_study.json) lost money and triggered the 10% portfolio halt during the 504 sessions ending December 18, 2026. The equal-sizing reference lost 7.44%. Adding a 2% intraday stop reduced that loss to 2.06% in this sample. Selecting the best result after examining the same dates is exploratory.
+
+Each rule uses identical pre-open signals from the three direction models, trained in eight expanding blocks of 63 sessions. They use adjusted closes only through the previous session. Trading uses the next session’s open, low and close. The baseline uses the paper account’s 55% threshold, 20% individual cap, 80% overall cap and 0.05% cost per side. Unlike the forward account, historical models refit at block boundaries.
+
+- **Volatility cap** multiplies each initial weight by the smaller of one and 20% divided by trailing 20-session annualized volatility.
+- **Correlation cap** groups eligible securities connected by 60-session return correlations of 0.70 or higher. Each connected group is scaled down proportionally to at most 30% of equity.
+- **Both caps** applies the volatility rule before the group rule. Unallocated cash earns zero.
+- **Stops** use 1%, 2%, 3% or no intraday stop. If the low reaches the stop, the assumed sale price is the stop minus 0.10% of the opening price. Daily bars cannot establish actual fills. A loss of at least 10% from peak settled equity stops all future trades. Annualized Sharpe includes days in cash.
+
+Run `python run.py risk` to download and cache five years of Yahoo Finance bars under ignored `data/risk_inputs/` and generate a separate aggregate report. New downloads can change the sample. The workflow leaves this historical report frozen. The controls never alter the paper ledger.
+
 ## Paper portfolio
 
 A public $10,000 simulation starts with the December 21, 2026 session. Open **Paper portfolio** to see the locked plan and settled results. The daily workflow updates the [public simulation ledger](reports/simulation.json) and forecasts in one commit. The local virtual account and its SQLite database remain separate.

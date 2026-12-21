@@ -46,11 +46,14 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "task",
-        choices=["build", "test", "smoke", "verify", "predict", "forward"],
+        choices=["build", "test", "smoke", "verify", "predict", "forward", "risk"],
         nargs="?",
         default="build",
     )
     task = parser.parse_args().task
+    if task == "risk":
+        execute("risk_study.py")
+        return
     if task == "forward":
         execute("forward.py")
         return

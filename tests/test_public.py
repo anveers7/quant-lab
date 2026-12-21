@@ -332,3 +332,57 @@ class SimulationTests(unittest.TestCase):
                 self.assertFalse(a.exception)
                 self.assertEqual(a.metric[0].value, "$10,197.90")
                 self.assertEqual(len(a.dataframe), 2)
+
+
+class RiskTests(unittest.TestCase):
+    def test_position_caps(self):
+        from risk_study import weights
+
+        hist = pd.DataFrame({t: [-0.04, 0.04] * 30 for t in ("a", "b", "c")})
+        scores = pd.Series({"a": 0.55, "b": 0.6, "c": 0.54})
+        self.assertEqual(weights(scores, hist, "Equal sizing"), {"a": 0.2, "b": 0.2})
+        self.assertAlmostEqual(sum(weights(scores, hist, "Correlation cap").values()), 0.30)
+        self.assertLess(weights(scores, hist, "Both caps")["a"], 0.1)
+        self.assertEqual(weights(scores * 0, hist, "Volatility cap"), {})
+
+    def test_stop_and_fees(self):
+        from risk_study import fill
+
+        bar = pd.Series(dict(open=100, low=98, close=110))
+        self.assertEqual(fill(1000, bar, 2), (-21.99, 0.99, 1))
+        self.assertEqual(fill(1000, bar, 3), (98.95, 1.05, 0))
+
+    def test_halt_keeps_cash(self):
+        from risk_study import simulate
+
+        days = pd.bdate_range("2025-01-31", periods=2)
+        bars = {
+            "a": pd.DataFrame(
+                {"open": [100, 100], "low": [40, 100], "close": [40, 150]}, index=days
+            )
+        }
+        result = simulate(days, [{"a": 0.2}] * 2, bars, 0)
+        self.assertEqual(result["Trades"], 1)
+        self.assertEqual(result["Halted"], "2025-01-31")
+        self.assertEqual(result["Equity"][0], result["Equity"][1])
+
+    def test_risk_dashboard(self):
+        import json
+
+        from risk_view import REPORT
+
+        data = json.loads(REPORT.read_text())
+        self.assertEqual(len({(s["Rule"], s["Stop"]) for s in data["Results"]}), 16)
+        for s in data["Results"]:
+            self.assertAlmostEqual(min(s["Worst"]), s["Drawdown"], places=7)
+            self.assertEqual(s["End"], s["Equity"][-1])
+            self.assertLessEqual(s["Exposure"], 0.8)
+        a = AppTest.from_file(str(summary.ROOT / "app.py"), default_timeout=40).run()
+        a.main.segmented_control[0].set_value("Risk lab").run()
+        self.assertFalse(a.exception)
+        a.main.selectbox[0].set_value("Equal sizing")
+        a.main.radio[0].set_value("Off")
+        a.main.radio[1].set_value("Drawdown").run()
+        self.assertFalse(a.exception)
+        self.assertEqual(a.metric[0].value, f"${data['Results'][0]['End']:,.2f}")
+        self.assertEqual(len(a.dataframe[0].value), 16)
