@@ -5,6 +5,7 @@ from pathlib import Path
 import pandas as pd
 
 import paper
+import simulation
 from research.direction import BASE, MODELS, TICKERS, features, predict
 
 FILE = Path(__file__).resolve().parent / "reports/forward.csv"
@@ -80,7 +81,7 @@ def update(history, prices, now, cal, estimate=forecast):
 def main():
     cal = calendar()
     history = pd.read_csv(FILE) if FILE.exists() else pd.DataFrame(columns=FIELDS)
-    prices = paper.download()
+    prices, bars = paper.download(with_bars=True)
     now = pd.Timestamp.now(tz="UTC").floor("s")
     result = update(history, prices, now, cal)
     if len(result) > len(history):
@@ -90,6 +91,8 @@ def main():
         result.loc[result.index[len(history) :], "IssuedUTC"] = finish.isoformat()
     tmp = FILE.with_suffix(".tmp")
     result.to_csv(tmp, index=False, float_format="%.10f")
+    simulation_tmp = simulation.prepare(pd.read_csv(tmp), bars, prices.index[-1], cal)
+    simulation_tmp.replace(simulation.FILE)
     tmp.replace(FILE)
     print(f"{len(result)} ticker forecasts, {result.Actual.count()} resolved")
 

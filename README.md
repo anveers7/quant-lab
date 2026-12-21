@@ -10,6 +10,14 @@ A decision tree trained on the S&P 500 price index made 165 orders in three year
 
 The index excludes dividends. The seven security tests use adjusted prices and refit the model on each asset. They share market dates and several holdings. This comparison tests transfer across assets, with no claim of independent confirmation.
 
+## Paper portfolio
+
+A public $10,000 simulation starts with the December 21, 2026 session. Open **Paper portfolio** to see the locked plan and settled results. The daily workflow updates the [public simulation ledger](reports/simulation.json) and forecasts in one commit. The local virtual account and its SQLite database remain separate.
+
+Before the target opens, average logistic regression, random forest and XGBoost probabilities equally. A score of 55% or more qualifies. Each qualifying ticker receives the smaller of 20% of settled capital or an equal share of 80%, rounded down to cents. The remaining cash earns zero. These are illustrative settings and have not been optimized.
+
+The simulation uses fractional dollar positions from the open to the close, charging 0.05% per side on transacted value. Unlike the close-to-close forecast, simulated returns omit the overnight move. No slippage, taxes or spreads are included. A closing drawdown of at least 10% halts future entries, without limiting losses within a session. No trades are reconstructed for missed plans. Failed downloads leave published results unchanged. Run `python run.py forward` to update a local copy.
+
 ## Daily forecasts
 
 The [daily workflow](https://github.com/anveers7/quant-lab/actions/workflows/forecast.yml) checks Yahoo Finance adjusted closes at 23:23 UTC Monday through Friday and retries at 03:23 UTC Tuesday through Saturday. GitHub may delay a run. The [forecast history](reports/forward.csv) contains model estimates and binary outcomes only. Each row is one ticker and target session. An empty Actual means pending, 1 means up, and 0 means unchanged or down.

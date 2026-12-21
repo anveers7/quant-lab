@@ -224,3 +224,111 @@ class ForwardTests(unittest.TestCase):
         a.selectbox[0].set_value("AAPL").run()
         self.assertFalse(a.exception)
         self.assertEqual(int(a.metric[1].value) + int(a.metric[2].value), d.Target.nunique())
+
+
+class SimulationTests(unittest.TestCase):
+    def setUp(self):
+        import forward
+        import simulation as sim
+
+        self.cal = forward.calendar()
+        self.day = pd.Timestamp("2026-12-21")
+        self.now = pd.Timestamp("2026-12-21T08:00Z")
+        self.prior = self.cal.previous_session(self.day)
+        self.after = pd.Timestamp("2026-12-21T23:23Z")
+        self.batch = pd.DataFrame(
+            [
+                dict(
+                    Ticker=t,
+                    AsOf="2026-12-18",
+                    Target="2026-12-21",
+                    IssuedUTC="2026-12-21T07:00Z",
+                    Actual=None,
+                    **dict.fromkeys(sim.MODELS, 0.55 if t == "AAPL" else 0.5),
+                )
+                for t in sim.TICKERS
+            ]
+        )
+        self.bars = {
+            t: pd.DataFrame({"open": [100.0], "close": [110.0]}, index=[self.day])
+            for t in sim.TICKERS
+        }
+        self.plan = sim.advance(sim.initial(), self.batch, {}, self.prior, self.now, self.cal)
+
+    def test_costs_retries_and_timing(self):
+        import simulation as sim
+
+        self.assertEqual(self.plan["pending"]["orders"], {"AAPL": 2000})
+        self.assertEqual(
+            sim.advance(self.plan, self.batch, {}, self.prior, self.now, self.cal), self.plan
+        )
+        done = sim.advance(self.plan, self.batch, self.bars, self.day, self.after, self.cal)
+        self.assertEqual(done["capital"], 10197.90)
+        self.assertEqual(done["sessions"][0]["fees"], 2.10)
+        self.assertEqual(
+            sim.advance(done, self.batch, self.bars, self.day, self.after, self.cal), done
+        )
+        self.assertIsNone(
+            sim.advance(
+                sim.initial(), self.batch, {}, self.prior, self.cal.session_open(self.day), self.cal
+            )["pending"]
+        )
+        self.bars["AAPL"].iloc[0, 0] = 0
+        with self.assertRaises(ValueError):
+            sim.advance(self.plan, self.batch, self.bars, self.day, self.after, self.cal)
+        self.assertEqual(self.plan["capital"], 10000)
+
+    def test_stop_and_caps(self):
+        import simulation as sim
+
+        self.batch[sim.MODELS] = 0.6
+        state = sim.advance(sim.initial(), self.batch, {}, self.prior, self.now, self.cal)
+        self.assertLessEqual(sum(state["pending"]["orders"].values()), 8000)
+        for bar in self.bars.values():
+            bar.iloc[0, 1] = 80
+        done = sim.advance(state, self.batch, self.bars, self.day, self.after, self.cal)
+        self.assertTrue(done["halted"])
+        self.assertFalse(sim.plan(self.batch, done["capital"], True, self.now, self.cal)["orders"])
+        self.batch[sim.MODELS] = 0.4
+        flat = sim.advance(sim.initial(), self.batch, {}, self.prior, self.now, self.cal)
+        self.assertEqual(
+            sim.advance(flat, self.batch, {}, self.day, self.after, self.cal)["capital"], 10000
+        )
+
+    def test_public_ledger(self):
+        import json
+
+        import simulation as sim
+
+        state = json.loads(sim.FILE.read_text())
+        days = state["sessions"] + ([state["pending"]] if state["pending"] else [])
+        dates = [row["target"] for row in days]
+        self.assertEqual(dates, sorted(set(dates)))
+        balance = sim.START
+        for row in days:
+            self.assertLess(pd.Timestamp(row["created"]), self.cal.session_open(row["target"]))
+            self.assertLessEqual(sum(row["orders"].values()), balance * sim.GROSS + 0.001)
+            if "net" in row:
+                balance = round(balance + row["net"], 2)
+                self.assertEqual(balance, row["end"])
+        self.assertEqual(balance, state["capital"])
+
+    def test_settled_dashboard(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+
+        import simulation as sim
+
+        result = sim.advance(self.plan, self.batch, self.bars, self.day, self.after, self.cal)
+        with tempfile.TemporaryDirectory() as tmp:
+            ledger = Path(tmp) / "test.json"
+            ledger.write_text(json.dumps(result))
+            with patch("paper_view.FILE", ledger):
+                a = AppTest.from_string(
+                    "from paper_view import show; show()", default_timeout=30
+                ).run()
+                self.assertFalse(a.exception)
+                self.assertEqual(a.metric[0].value, "$10,197.90")
+                self.assertEqual(len(a.dataframe), 2)

@@ -51,20 +51,34 @@ def validate(p):
     return p
 
 
-def download():
+def session_bars(raw, index):
+    """Open and close from one provider response, on a common price basis."""
+    result = json.loads(raw)["chart"]["result"][0]
+    quote = result["indicators"]["quote"][0]
+    return (
+        pd.DataFrame({k: quote[k] for k in ("open", "close")}, dtype=float)
+        .iloc[: len(index)]
+        .set_axis(index)
+    )
+
+
+def download(with_bars=False):
     now = datetime.now(ET)
     cutoff = now.date() if now.hour >= 17 else now.date() - timedelta(days=1)
 
     def fetch(t):
         url = f"https://query1.finance.yahoo.com/v8/finance/chart/{t}?range=5y&interval=1d"
         with urlopen(Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=25) as f:
-            return parse(f.read(), t, cutoff)
+            raw = f.read()
+            close = parse(raw, t, cutoff)
+            return close, session_bars(raw, close.index) if with_bars else None
 
     with ThreadPoolExecutor(3) as pool:
-        p = validate(pd.concat(list(pool.map(fetch, TICKERS)), axis=1))
+        series, bars = zip(*pool.map(fetch, TICKERS))
+        p = validate(pd.concat(series, axis=1))
     if (cutoff - p.index[-1].date()).days > 4:
         raise ValueError("Feed is stale. No account changes made.")
-    return p
+    return (p, dict(zip(TICKERS, bars))) if with_bars else p
 
 
 def target(history):
