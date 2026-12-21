@@ -386,3 +386,77 @@ class RiskTests(unittest.TestCase):
         self.assertFalse(a.exception)
         self.assertEqual(a.metric[0].value, f"${data['Results'][0]['End']:,.2f}")
         self.assertEqual(len(a.dataframe[0].value), 16)
+
+
+class StudyTests(unittest.TestCase):
+    def test_trailing_features(self):
+        import numpy as np
+
+        from model_study import inputs
+
+        t = np.arange(450)
+        close = pd.Series(
+            100 + np.sin(t / 5) + t * 0.02, index=pd.bdate_range("2021-01-04", periods=len(t))
+        )
+        x, y = inputs(close, close)
+        changed = close.copy()
+        changed.iloc[-50:] *= 1.4
+        altered, _ = inputs(changed, changed)
+        pd.testing.assert_frame_equal(x.iloc[:-50], altered.iloc[:-50])
+        self.assertTrue(pd.isna(y.iloc[-1]))
+        self.assertTrue(x["RSI 14"].between(0, 100).all())
+
+    def test_validation_isolation(self):
+        import numpy as np
+
+        from model_study import fold
+
+        rng = np.random.default_rng(2)
+        x = rng.normal(size=(700, 10))
+        y = rng.integers(0, 2, 700)
+        scores, a, _ = fold(x, y, 600)
+        y[600:] = 1 - y[600:]
+        after, b, _ = fold(x, y, 600)
+        self.assertEqual(a, b)
+        for key in scores:
+            np.testing.assert_allclose(scores[key], after[key])
+        y[474:600] = 1 - y[474:600]
+        self.assertEqual(fold(x, y, 600)[1], a)
+
+    def test_reconcile_replay(self):
+        import json
+
+        import risk_study
+        import study_view
+
+        report = json.loads(study_view.REPORT.read_text())
+        portfolio = report["portfolios"][study_view.REF]
+        ref = json.loads(risk_study.REPORT.read_text())["Results"][0]
+        self.assertAlmostEqual(portfolio["Net USD"], ref["End"] - 10000, places=2)
+        self.assertEqual(portfolio["Fees USD"], ref["Fees"])
+        self.assertEqual(portfolio["Trades"], ref["Trades"])
+        for entry in report["assets"].values():
+            self.assertEqual(len(entry["blocks"]), 8)
+            totals = entry["scores"]["All sessions"]
+            for key in totals:
+                n = sum(
+                    vals[key]["Count"]
+                    for label, vals in entry["scores"].items()
+                    if label != "All sessions"
+                )
+                self.assertEqual(n, totals[key]["Count"])
+
+    def test_study_views(self):
+        a = AppTest.from_file(str(summary.ROOT / "app.py"), default_timeout=40).run()
+        a.main.segmented_control[0].set_value("Model study").run()
+        self.assertFalse(a.exception)
+        self.assertEqual(len(a.dataframe[0].value), 7)
+        a.main.selectbox[0].set_value("AAPL").run()
+        a.main.selectbox[1].set_value(a.main.selectbox[1].options[1]).run()
+        self.assertFalse(a.exception)
+        a.main.radio[0].set_value("Feature importance").run()
+        self.assertFalse(a.exception)
+        self.assertEqual(len(a.dataframe[0].value), 10)
+        a.main.radio[0].set_value("Trading costs").run()
+        self.assertFalse(a.exception)
+        self.assertEqual(len(a.metric), 3)

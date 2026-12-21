@@ -530,11 +530,16 @@ def main():
                 "Daily forecasts",
                 "Paper portfolio",
                 "Risk lab",
+                "Model study",
             ],
             default="Backtests",
             label_visibility="collapsed",
         )
-        if view == "Risk lab":
+        if view == "Model study":
+            from study_view import show
+
+            show()
+        elif view == "Risk lab":
             from risk_view import show
 
             show()

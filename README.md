@@ -10,6 +10,16 @@ A decision tree trained on the S&P 500 price index made 165 orders in three year
 
 The index excludes dividends. The seven security tests use adjusted prices and refit the model on each asset. They share market dates and several holdings. This comparison tests transfer across assets, with no claim of independent confirmation.
 
+## Model study
+
+Open **Model study** for [historical comparisons](reports/model_study.json) over the 504 Risk lab sessions. The historical up rate had a lower pooled Brier error (0.24948) than the tuned logistic model (0.25315), its calibrated version (0.25178) and the Phase 23 ensemble (0.25126). The original equal-sizing ensemble generated $697.77 before fees on its realized trades. Costs of $1,441.69 left a $743.92 loss. The trading simulation misses overnight moves included in the forecast target.
+
+The study starts with the original five features and adds RSI (14-session exponential smoothing), the MACD histogram (12, 26, 9) divided by price, and Bollinger %B (20 sessions, two sample standard deviations). Two SPY indicators identify trend relative to the 50-session average and volatility relative to its trailing 126-session median. The logistic variants share a common warm-up. The reference ensemble retains its original training history.
+
+For each security and 63-session outer block, two earlier expanding validation blocks select logistic regularization from 1, 10 and 100 by Brier error. Two later, separate blocks generate out-of-sample logits for sigmoid calibration. The final base classifier refits on all preceding labels. Scaling is fitted separately in each training window. Importance measures the average increase in held-out Brier error over ten within-block permutations per feature, before calibration.
+
+Run `python run.py study` with the same private Risk lab input cache for matching results. This command only updates the model study. Costs and returns refer to the actual simulated trade path. Different strategies hit the closing halt on different dates. Data were reused for research and aggregate ticker observations are dependent. The dashboard does not promote research variants to the forward account.
+
 ## Risk lab
 
 The [16 historical scenarios](reports/risk_study.json) lost money and triggered the 10% portfolio halt during the 504 sessions ending December 18, 2026. The equal-sizing reference lost 7.44%. Adding a 2% intraday stop reduced that loss to 2.06% in this sample. Selecting the best result after examining the same dates is exploratory.

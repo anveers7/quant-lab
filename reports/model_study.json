@@ -1,0 +1,2887 @@
+{
+ "start": "2024-12-16",
+ "end": "2026-12-18",
+ "assets": {
+  "SPY": {
+   "importance": {
+    "ret1": -0.0005381180659920805,
+    "ret5": -0.00010441434079356757,
+    "ret20": -0.0001453809117487638,
+    "vol20": -0.0016141363697316675,
+    "trend50": 0.0032810658415887047,
+    "RSI 14": 0.0015799118803198654,
+    "MACD histogram": 0.000618272888396592,
+    "Bollinger %B": 0.00018730227491862636,
+    "SPY above MA50": -0.00019610121064357958,
+    "High SPY volatility": 0.0008269554039513072
+   },
+   "blocks": [
+    {
+     "Through": "2025-03-19",
+     "Alpha": 1.0,
+     "Prior up rate": 0.24990161353797719,
+     "Core logistic": 0.25438423548645084,
+     "+ Technicals": 0.25356269792409386,
+     "+ Regimes": 0.25200682834537697,
+     "Tuned": 0.2518452871379634,
+     "Calibrated": 0.2584594647701288
+    },
+    {
+     "Through": "2025-06-18",
+     "Alpha": 100.0,
+     "Prior up rate": 0.24430462570723968,
+     "Core logistic": 0.2937291856033229,
+     "+ Technicals": 0.2953050062852115,
+     "+ Regimes": 0.2971134158207251,
+     "Tuned": 0.26865114865629686,
+     "Calibrated": 0.23702490411272012
+    },
+    {
+     "Through": "2025-09-18",
+     "Alpha": 100.0,
+     "Prior up rate": 0.24548519500059748,
+     "Core logistic": 0.2459559908992801,
+     "+ Technicals": 0.24673665888270607,
+     "+ Regimes": 0.24688233814855443,
+     "Tuned": 0.24687427787544383,
+     "Calibrated": 0.2454582382387301
+    },
+    {
+     "Through": "2025-12-17",
+     "Alpha": 100.0,
+     "Prior up rate": 0.243836389570453,
+     "Core logistic": 0.24504068513245558,
+     "+ Technicals": 0.24552603957922803,
+     "+ Regimes": 0.24448668384928218,
+     "Tuned": 0.2438623797727646,
+     "Calibrated": 0.24341756329756173
+    },
+    {
+     "Through": "2026-03-20",
+     "Alpha": 100.0,
+     "Prior up rate": 0.25516887327714216,
+     "Core logistic": 0.25674202100585414,
+     "+ Technicals": 0.26132518387889325,
+     "+ Regimes": 0.2617980042487825,
+     "Tuned": 0.25733759947245644,
+     "Calibrated": 0.25975504754327094
+    },
+    {
+     "Through": "2026-06-22",
+     "Alpha": 100.0,
+     "Prior up rate": 0.24105618192456577,
+     "Core logistic": 0.24154693921185125,
+     "+ Technicals": 0.24202709941557854,
+     "+ Regimes": 0.24275226813608783,
+     "Tuned": 0.24140759621869184,
+     "Calibrated": 0.24314257107416387
+    },
+    {
+     "Through": "2026-09-21",
+     "Alpha": 100.0,
+     "Prior up rate": 0.25508557062367576,
+     "Core logistic": 0.25436246764922116,
+     "+ Technicals": 0.2556538562980991,
+     "+ Regimes": 0.2572674272646377,
+     "Tuned": 0.25657782239483884,
+     "Calibrated": 0.25419542098017184
+    },
+    {
+     "Through": "2026-12-18",
+     "Alpha": 100.0,
+     "Prior up rate": 0.25591233267567404,
+     "Core logistic": 0.25699893953959124,
+     "+ Technicals": 0.2574101372650362,
+     "+ Regimes": 0.25697241192965387,
+     "Tuned": 0.2566199555208442,
+     "Calibrated": 0.2561425050078556
+    }
+   ],
+   "scores": {
+    "All sessions": {
+     "Prior up rate": {
+      "Brier": 0.24884384778966565,
+      "Accuracy": 0.5376984126984127,
+      "Mean estimate": 0.5477580814941768,
+      "Observed up": 0.5376984126984127,
+      "Count": 504
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.2533774851334352,
+      "Accuracy": 0.498015873015873,
+      "Mean estimate": 0.5332695275745452,
+      "Observed up": 0.5376984126984127,
+      "Count": 504
+     },
+     "Core logistic": {
+      "Brier": 0.25609505806600336,
+      "Accuracy": 0.5059523809523809,
+      "Mean estimate": 0.5381286840978068,
+      "Observed up": 0.5376984126984127,
+      "Count": 504
+     },
+     "+ Technicals": {
+      "Brier": 0.25719333494110586,
+      "Accuracy": 0.5059523809523809,
+      "Mean estimate": 0.5376573714873778,
+      "Observed up": 0.5376984126984127,
+      "Count": 504
+     },
+     "+ Regimes": {
+      "Brier": 0.2574099222178876,
+      "Accuracy": 0.5138888888888888,
+      "Mean estimate": 0.5415778450393883,
+      "Observed up": 0.5376984126984127,
+      "Count": 504
+     },
+     "Tuned": {
+      "Brier": 0.2528970083811625,
+      "Accuracy": 0.5198412698412699,
+      "Mean estimate": 0.5459783626455981,
+      "Observed up": 0.5376984126984127,
+      "Count": 504
+     },
+     "Calibrated": {
+      "Brier": 0.2496994643780754,
+      "Accuracy": 0.5376984126984127,
+      "Mean estimate": 0.5618947618236702,
+      "Observed up": 0.5376984126984127,
+      "Count": 504
+     }
+    },
+    "Above MA50 \u00b7 High vol": {
+     "Prior up rate": {
+      "Brier": 0.24728205165234096,
+      "Accuracy": 0.5562913907284768,
+      "Mean estimate": 0.5480099125115019,
+      "Observed up": 0.5562913907284768,
+      "Count": 151
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.25385245899909825,
+      "Accuracy": 0.5099337748344371,
+      "Mean estimate": 0.533516034475677,
+      "Observed up": 0.5562913907284768,
+      "Count": 151
+     },
+     "Core logistic": {
+      "Brier": 0.25217342721030256,
+      "Accuracy": 0.4966887417218543,
+      "Mean estimate": 0.5398067775295144,
+      "Observed up": 0.5562913907284768,
+      "Count": 151
+     },
+     "+ Technicals": {
+      "Brier": 0.253340955235304,
+      "Accuracy": 0.4966887417218543,
+      "Mean estimate": 0.5381458473899784,
+      "Observed up": 0.5562913907284768,
+      "Count": 151
+     },
+     "+ Regimes": {
+      "Brier": 0.25330919793110857,
+      "Accuracy": 0.543046357615894,
+      "Mean estimate": 0.5593690964518382,
+      "Observed up": 0.5562913907284768,
+      "Count": 151
+     },
+     "Tuned": {
+      "Brier": 0.24883518143491415,
+      "Accuracy": 0.5496688741721855,
+      "Mean estimate": 0.5596248841028276,
+      "Observed up": 0.5562913907284768,
+      "Count": 151
+     },
+     "Calibrated": {
+      "Brier": 0.24664707658195356,
+      "Accuracy": 0.5562913907284768,
+      "Mean estimate": 0.5569439517958019,
+      "Observed up": 0.5562913907284768,
+      "Count": 151
+     }
+    },
+    "Above MA50 \u00b7 Normal vol": {
+     "Prior up rate": {
+      "Brier": 0.2531611384956882,
+      "Accuracy": 0.49261083743842365,
+      "Mean estimate": 0.5480442863225891,
+      "Observed up": 0.49261083743842365,
+      "Count": 203
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.25275347694339373,
+      "Accuracy": 0.4729064039408867,
+      "Mean estimate": 0.5447599221613203,
+      "Observed up": 0.49261083743842365,
+      "Count": 203
+     },
+     "Core logistic": {
+      "Brier": 0.2536366301011174,
+      "Accuracy": 0.49261083743842365,
+      "Mean estimate": 0.5503701294914181,
+      "Observed up": 0.49261083743842365,
+      "Count": 203
+     },
+     "+ Technicals": {
+      "Brier": 0.2550873839869044,
+      "Accuracy": 0.49261083743842365,
+      "Mean estimate": 0.5566838520867943,
+      "Observed up": 0.49261083743842365,
+      "Count": 203
+     },
+     "+ Regimes": {
+      "Brier": 0.25395757312276607,
+      "Accuracy": 0.49261083743842365,
+      "Mean estimate": 0.549669222625882,
+      "Observed up": 0.49261083743842365,
+      "Count": 203
+     },
+     "Tuned": {
+      "Brier": 0.25450193928129394,
+      "Accuracy": 0.4975369458128079,
+      "Mean estimate": 0.551635695911254,
+      "Observed up": 0.49261083743842365,
+      "Count": 203
+     },
+     "Calibrated": {
+      "Brier": 0.2558650065047831,
+      "Accuracy": 0.49261083743842365,
+      "Mean estimate": 0.5498864437929222,
+      "Observed up": 0.49261083743842365,
+      "Count": 203
+     }
+    },
+    "At or below MA50 \u00b7 High vol": {
+     "Prior up rate": {
+      "Brier": 0.24570801153684016,
+      "Accuracy": 0.5691056910569106,
+      "Mean estimate": 0.546681452417393,
+      "Observed up": 0.5691056910569106,
+      "Count": 123
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.25648285200210175,
+      "Accuracy": 0.4959349593495935,
+      "Mean estimate": 0.5123132116154887,
+      "Observed up": 0.5691056910569106,
+      "Count": 123
+     },
+     "Core logistic": {
+      "Brier": 0.26852416258076606,
+      "Accuracy": 0.5040650406504065,
+      "Mean estimate": 0.5122849315399256,
+      "Observed up": 0.5691056910569106,
+      "Count": 123
+     },
+     "+ Technicals": {
+      "Brier": 0.2690316355171926,
+      "Accuracy": 0.5121951219512195,
+      "Mean estimate": 0.5063690338756681,
+      "Observed up": 0.5691056910569106,
+      "Count": 123
+     },
+     "+ Regimes": {
+      "Brier": 0.27146596853058935,
+      "Accuracy": 0.5040650406504065,
+      "Mean estimate": 0.5113971612051318,
+      "Observed up": 0.5691056910569106,
+      "Count": 123
+     },
+     "Tuned": {
+      "Brier": 0.25802027405664185,
+      "Accuracy": 0.5040650406504065,
+      "Mean estimate": 0.525563558417399,
+      "Observed up": 0.5691056910569106,
+      "Count": 123
+     },
+     "Calibrated": {
+      "Brier": 0.24329873701617433,
+      "Accuracy": 0.5691056910569106,
+      "Mean estimate": 0.5831471192298455,
+      "Observed up": 0.5691056910569106,
+      "Count": 123
+     }
+    },
+    "At or below MA50 \u00b7 Normal vol": {
+     "Prior up rate": {
+      "Brier": 0.23940418343821984,
+      "Accuracy": 0.6296296296296297,
+      "Mean estimate": 0.5491025004816051,
+      "Observed up": 0.6296296296296297,
+      "Count": 27
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.24126609565259674,
+      "Accuracy": 0.6296296296296297,
+      "Mean estimate": 0.5409678320107568,
+      "Observed up": 0.6296296296296297,
+      "Count": 27
+     },
+     "Core logistic": {
+      "Brier": 0.2398894017981093,
+      "Accuracy": 0.6666666666666666,
+      "Mean estimate": 0.5544389078581184,
+      "Observed up": 0.6296296296296297,
+      "Count": 27
+     },
+     "+ Technicals": {
+      "Brier": 0.24064172043815363,
+      "Accuracy": 0.6296296296296297,
+      "Mean estimate": 0.5344103382750099,
+      "Observed up": 0.6296296296296297,
+      "Count": 27
+     },
+     "+ Regimes": {
+      "Brier": 0.24226705322347988,
+      "Accuracy": 0.5555555555555556,
+      "Mean estimate": 0.5187332338644016,
+      "Observed up": 0.6296296296296297,
+      "Count": 27
+     },
+     "Tuned": {
+      "Brier": 0.2402071275690465,
+      "Accuracy": 0.5925925925925926,
+      "Mean estimate": 0.5201249377233258,
+      "Observed up": 0.6296296296296297,
+      "Count": 27
+     },
+     "Calibrated": {
+      "Brier": 0.24957335219313262,
+      "Accuracy": 0.6296296296296297,
+      "Mean estimate": 0.583051091952945,
+      "Observed up": 0.6296296296296297,
+      "Count": 27
+     }
+    }
+   }
+  },
+  "QQQ": {
+   "importance": {
+    "ret1": 0.00020357089869149636,
+    "ret5": -0.0007051932326091644,
+    "ret20": 9.810973879249146e-05,
+    "vol20": 0.0006413331850066047,
+    "trend50": 0.0010841358472498779,
+    "RSI 14": 0.002821114827663989,
+    "MACD histogram": 0.0009971181311927042,
+    "Bollinger %B": 0.0004398541148449911,
+    "SPY above MA50": 0.00016842707674896706,
+    "High SPY volatility": -0.0002928152340701748
+   },
+   "blocks": [
+    {
+     "Through": "2025-03-19",
+     "Alpha": 1.0,
+     "Prior up rate": 0.2533417029585324,
+     "Core logistic": 0.2579264645351276,
+     "+ Technicals": 0.25855248459868446,
+     "+ Regimes": 0.2573096892949886,
+     "Tuned": 0.257567397541276,
+     "Calibrated": 0.2660752256919548
+    },
+    {
+     "Through": "2025-06-18",
+     "Alpha": 10.0,
+     "Prior up rate": 0.2456011842866875,
+     "Core logistic": 0.2924418060725108,
+     "+ Technicals": 0.29820552468239786,
+     "+ Regimes": 0.301721836745894,
+     "Tuned": 0.301721836745894,
+     "Calibrated": 0.24216494024367144
+    },
+    {
+     "Through": "2025-09-18",
+     "Alpha": 100.0,
+     "Prior up rate": 0.2394921000882139,
+     "Core logistic": 0.2367207557521272,
+     "+ Technicals": 0.23647101948590105,
+     "+ Regimes": 0.23572081154250232,
+     "Tuned": 0.23714027681420374,
+     "Calibrated": 0.2479742912399982
+    },
+    {
+     "Through": "2025-12-17",
+     "Alpha": 100.0,
+     "Prior up rate": 0.24691553852325127,
+     "Core logistic": 0.24964769442124016,
+     "+ Technicals": 0.24943347309602534,
+     "+ Regimes": 0.24917379594523373,
+     "Tuned": 0.24802195922904854,
+     "Calibrated": 0.2484878110881096
+    },
+    {
+     "Through": "2026-03-20",
+     "Alpha": 100.0,
+     "Prior up rate": 0.25208278911258963,
+     "Core logistic": 0.2555262623173201,
+     "+ Technicals": 0.25549698679252675,
+     "+ Regimes": 0.25694510209860877,
+     "Tuned": 0.25345969657288303,
+     "Calibrated": 0.2574818680948495
+    },
+    {
+     "Through": "2026-06-22",
+     "Alpha": 100.0,
+     "Prior up rate": 0.23882450790650228,
+     "Core logistic": 0.24205579582873663,
+     "+ Technicals": 0.24203277635670808,
+     "+ Regimes": 0.2426716036883423,
+     "Tuned": 0.2418445325503553,
+     "Calibrated": 0.24215176062754407
+    },
+    {
+     "Through": "2026-09-21",
+     "Alpha": 1.0,
+     "Prior up rate": 0.25587627363183124,
+     "Core logistic": 0.25269676793400425,
+     "+ Technicals": 0.25374004836583497,
+     "+ Regimes": 0.2552880272755837,
+     "Tuned": 0.2558668939501405,
+     "Calibrated": 0.2593002857404662
+    },
+    {
+     "Through": "2026-12-18",
+     "Alpha": 100.0,
+     "Prior up rate": 0.2534846135405857,
+     "Core logistic": 0.2531152290429586,
+     "+ Technicals": 0.2546938247793806,
+     "+ Regimes": 0.2546278316912642,
+     "Tuned": 0.2535235283941048,
+     "Calibrated": 0.25398897029683254
+    }
+   ],
+   "scores": {
+    "All sessions": {
+     "Prior up rate": {
+      "Brier": 0.24820233875602424,
+      "Accuracy": 0.5456349206349206,
+      "Mean estimate": 0.5512632815111609,
+      "Observed up": 0.5456349206349206,
+      "Count": 504
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.25160781773622953,
+      "Accuracy": 0.5357142857142857,
+      "Mean estimate": 0.5476348041737309,
+      "Observed up": 0.5456349206349206,
+      "Count": 504
+     },
+     "Core logistic": {
+      "Brier": 0.2550163469880032,
+      "Accuracy": 0.5277777777777778,
+      "Mean estimate": 0.5454984688306037,
+      "Observed up": 0.5456349206349206,
+      "Count": 504
+     },
+     "+ Technicals": {
+      "Brier": 0.2560782672696824,
+      "Accuracy": 0.5257936507936508,
+      "Mean estimate": 0.5455660450700269,
+      "Observed up": 0.5456349206349206,
+      "Count": 504
+     },
+     "+ Regimes": {
+      "Brier": 0.25668233728530215,
+      "Accuracy": 0.5277777777777778,
+      "Mean estimate": 0.5442321324719795,
+      "Observed up": 0.5456349206349206,
+      "Count": 504
+     },
+     "Tuned": {
+      "Brier": 0.25614326522473824,
+      "Accuracy": 0.5317460317460317,
+      "Mean estimate": 0.5425732186512261,
+      "Observed up": 0.5456349206349206,
+      "Count": 504
+     },
+     "Calibrated": {
+      "Brier": 0.2522031441279283,
+      "Accuracy": 0.5436507936507936,
+      "Mean estimate": 0.5725086215314288,
+      "Observed up": 0.5456349206349206,
+      "Count": 504
+     }
+    },
+    "Above MA50 \u00b7 High vol": {
+     "Prior up rate": {
+      "Brier": 0.2467626845031582,
+      "Accuracy": 0.5629139072847682,
+      "Mean estimate": 0.5521084863597656,
+      "Observed up": 0.5629139072847682,
+      "Count": 151
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.254250361150269,
+      "Accuracy": 0.5364238410596026,
+      "Mean estimate": 0.5269707256180496,
+      "Observed up": 0.5629139072847682,
+      "Count": 151
+     },
+     "Core logistic": {
+      "Brier": 0.25620426511303207,
+      "Accuracy": 0.5099337748344371,
+      "Mean estimate": 0.5282052082054464,
+      "Observed up": 0.5629139072847682,
+      "Count": 151
+     },
+     "+ Technicals": {
+      "Brier": 0.2569066878386444,
+      "Accuracy": 0.5033112582781457,
+      "Mean estimate": 0.5301845544029073,
+      "Observed up": 0.5629139072847682,
+      "Count": 151
+     },
+     "+ Regimes": {
+      "Brier": 0.2587049689429488,
+      "Accuracy": 0.5033112582781457,
+      "Mean estimate": 0.5282284504825151,
+      "Observed up": 0.5629139072847682,
+      "Count": 151
+     },
+     "Tuned": {
+      "Brier": 0.25774275404335567,
+      "Accuracy": 0.5099337748344371,
+      "Mean estimate": 0.5264018233762662,
+      "Observed up": 0.5629139072847682,
+      "Count": 151
+     },
+     "Calibrated": {
+      "Brier": 0.24739095651215154,
+      "Accuracy": 0.5629139072847682,
+      "Mean estimate": 0.5856234548441624,
+      "Observed up": 0.5629139072847682,
+      "Count": 151
+     }
+    },
+    "Above MA50 \u00b7 Normal vol": {
+     "Prior up rate": {
+      "Brier": 0.24913831131872038,
+      "Accuracy": 0.5369458128078818,
+      "Mean estimate": 0.5509163003491986,
+      "Observed up": 0.5369458128078818,
+      "Count": 203
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.2501095626326656,
+      "Accuracy": 0.5221674876847291,
+      "Mean estimate": 0.5642136995562194,
+      "Observed up": 0.5369458128078818,
+      "Count": 203
+     },
+     "Core logistic": {
+      "Brier": 0.249964273057975,
+      "Accuracy": 0.5467980295566502,
+      "Mean estimate": 0.5632493636251774,
+      "Observed up": 0.5369458128078818,
+      "Count": 203
+     },
+     "+ Technicals": {
+      "Brier": 0.24990675248181812,
+      "Accuracy": 0.5467980295566502,
+      "Mean estimate": 0.5632758289923636,
+      "Observed up": 0.5369458128078818,
+      "Count": 203
+     },
+     "+ Regimes": {
+      "Brier": 0.25069886227852944,
+      "Accuracy": 0.5566502463054187,
+      "Mean estimate": 0.5668625757768823,
+      "Observed up": 0.5369458128078818,
+      "Count": 203
+     },
+     "Tuned": {
+      "Brier": 0.2501501101764796,
+      "Accuracy": 0.541871921182266,
+      "Mean estimate": 0.5631745729054345,
+      "Observed up": 0.5369458128078818,
+      "Count": 203
+     },
+     "Calibrated": {
+      "Brier": 0.25544857737004995,
+      "Accuracy": 0.5320197044334976,
+      "Mean estimate": 0.5535718524763454,
+      "Observed up": 0.5369458128078818,
+      "Count": 203
+     }
+    },
+    "At or below MA50 \u00b7 High vol": {
+     "Prior up rate": {
+      "Brier": 0.24876758749697983,
+      "Accuracy": 0.5365853658536586,
+      "Mean estimate": 0.5502877343793567,
+      "Observed up": 0.5365853658536586,
+      "Count": 123
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.2522814661551036,
+      "Accuracy": 0.5447154471544715,
+      "Mean estimate": 0.5379687016416216,
+      "Observed up": 0.5365853658536586,
+      "Count": 123
+     },
+     "Core logistic": {
+      "Brier": 0.26366632457248435,
+      "Accuracy": 0.5040650406504065,
+      "Mean estimate": 0.5291637919786016,
+      "Observed up": 0.5365853658536586,
+      "Count": 123
+     },
+     "+ Technicals": {
+      "Brier": 0.26696940415147274,
+      "Accuracy": 0.5040650406504065,
+      "Mean estimate": 0.524796508269784,
+      "Observed up": 0.5365853658536586,
+      "Count": 123
+     },
+     "+ Regimes": {
+      "Brier": 0.26592458880509756,
+      "Accuracy": 0.4959349593495935,
+      "Mean estimate": 0.5165889226227118,
+      "Observed up": 0.5365853658536586,
+      "Count": 123
+     },
+     "Tuned": {
+      "Brier": 0.2653705899793865,
+      "Accuracy": 0.5284552845528455,
+      "Mean estimate": 0.5180735019647047,
+      "Observed up": 0.5365853658536586,
+      "Count": 123
+     },
+     "Calibrated": {
+      "Brier": 0.25268944153471234,
+      "Accuracy": 0.5365853658536586,
+      "Mean estimate": 0.5854142081611388,
+      "Observed up": 0.5365853658536586,
+      "Count": 123
+     }
+    },
+    "At or below MA50 \u00b7 Normal vol": {
+     "Prior up rate": {
+      "Brier": 0.24664158937890995,
+      "Accuracy": 0.5555555555555556,
+      "Mean estimate": 0.5535893385834173,
+      "Observed up": 0.5555555555555556,
+      "Count": 27
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.24502496495778578,
+      "Accuracy": 0.5925925925925926,
+      "Mean estimate": 0.582586311977886,
+      "Observed up": 0.5555555555555556,
+      "Count": 27
+     },
+     "Core logistic": {
+      "Brier": 0.24695146284078678,
+      "Accuracy": 0.5925925925925926,
+      "Mean estimate": 0.5831657267526982,
+      "Observed up": 0.5555555555555556,
+      "Count": 27
+     },
+     "+ Technicals": {
+      "Brier": 0.24823071762386612,
+      "Accuracy": 0.5925925925925926,
+      "Mean estimate": 0.5930538962156049,
+      "Observed up": 0.5555555555555556,
+      "Count": 27
+     },
+     "+ Regimes": {
+      "Brier": 0.2482538598458729,
+      "Accuracy": 0.5925925925925926,
+      "Mean estimate": 0.5895169769524897,
+      "Observed up": 0.5555555555555556,
+      "Count": 27
+     },
+     "Tuned": {
+      "Brier": 0.25022203257153575,
+      "Accuracy": 0.5925925925925926,
+      "Mean estimate": 0.5897314010718469,
+      "Observed up": 0.5555555555555556,
+      "Count": 27
+     },
+     "Calibrated": {
+      "Brier": 0.2524995441574531,
+      "Accuracy": 0.5555555555555556,
+      "Mean estimate": 0.5827470338464232,
+      "Observed up": 0.5555555555555556,
+      "Count": 27
+     }
+    }
+   }
+  },
+  "AAPL": {
+   "importance": {
+    "ret1": -0.00020643344535948432,
+    "ret5": 0.002506759877652101,
+    "ret20": 0.001800466462689724,
+    "vol20": 0.0002299779424628154,
+    "trend50": 0.0005417933558924289,
+    "RSI 14": 0.0004767776127835299,
+    "MACD histogram": 0.0004576369277963163,
+    "Bollinger %B": -6.374631102428613e-05,
+    "SPY above MA50": -0.0005892773738407492,
+    "High SPY volatility": 0.00038851694535357514
+   },
+   "blocks": [
+    {
+     "Through": "2025-03-19",
+     "Alpha": 100.0,
+     "Prior up rate": 0.25315405856352513,
+     "Core logistic": 0.25281756699957536,
+     "+ Technicals": 0.25094265373273883,
+     "+ Regimes": 0.25905970340107554,
+     "Tuned": 0.25604081090324443,
+     "Calibrated": 0.2701763027764735
+    },
+    {
+     "Through": "2025-06-18",
+     "Alpha": 100.0,
+     "Prior up rate": 0.24949128688730324,
+     "Core logistic": 0.24810889090149083,
+     "+ Technicals": 0.24642545463121157,
+     "+ Regimes": 0.24467446221336356,
+     "Tuned": 0.24691914455456315,
+     "Calibrated": 0.25270755343097073
+    },
+    {
+     "Through": "2025-09-18",
+     "Alpha": 100.0,
+     "Prior up rate": 0.2475274206014287,
+     "Core logistic": 0.24373017182661352,
+     "+ Technicals": 0.24486092488170733,
+     "+ Regimes": 0.24492834234910654,
+     "Tuned": 0.24510278618625525,
+     "Calibrated": 0.249751982480643
+    },
+    {
+     "Through": "2025-12-17",
+     "Alpha": 100.0,
+     "Prior up rate": 0.2474338746870773,
+     "Core logistic": 0.243823969935005,
+     "+ Technicals": 0.24351741595400836,
+     "+ Regimes": 0.246260967704886,
+     "Tuned": 0.2465158366366278,
+     "Calibrated": 0.24636264868503863
+    },
+    {
+     "Through": "2026-03-20",
+     "Alpha": 100.0,
+     "Prior up rate": 0.2539168386831056,
+     "Core logistic": 0.2545999299761703,
+     "+ Technicals": 0.2523594114150281,
+     "+ Regimes": 0.2516918975947459,
+     "Tuned": 0.2525337776369896,
+     "Calibrated": 0.25808592220799803
+    },
+    {
+     "Through": "2026-06-22",
+     "Alpha": 10.0,
+     "Prior up rate": 0.24573707129354572,
+     "Core logistic": 0.2504520687673082,
+     "+ Technicals": 0.2530915079958681,
+     "+ Regimes": 0.251823790061494,
+     "Tuned": 0.251823790061494,
+     "Calibrated": 0.24990285396758039
+    },
+    {
+     "Through": "2026-09-21",
+     "Alpha": 10.0,
+     "Prior up rate": 0.24741953781713102,
+     "Core logistic": 0.23862652817515895,
+     "+ Technicals": 0.23628798606165077,
+     "+ Regimes": 0.2364863500813785,
+     "Tuned": 0.2364863500813785,
+     "Calibrated": 0.24984160524377627
+    },
+    {
+     "Through": "2026-12-18",
+     "Alpha": 1.0,
+     "Prior up rate": 0.2550086096903802,
+     "Core logistic": 0.25538095756682794,
+     "+ Technicals": 0.25898867865908093,
+     "+ Regimes": 0.2618684739695337,
+     "Tuned": 0.26383293105785655,
+     "Calibrated": 0.2698585445467937
+    }
+   ],
+   "scores": {
+    "All sessions": {
+     "Prior up rate": {
+      "Brier": 0.2499610872779371,
+      "Accuracy": 0.5198412698412699,
+      "Mean estimate": 0.5329252081066573,
+      "Observed up": 0.5198412698412699,
+      "Count": 504
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.24774990368945002,
+      "Accuracy": 0.5238095238095238,
+      "Mean estimate": 0.5298001799267411,
+      "Observed up": 0.5198412698412699,
+      "Count": 504
+     },
+     "Core logistic": {
+      "Brier": 0.2484425105185188,
+      "Accuracy": 0.5238095238095238,
+      "Mean estimate": 0.5328111703592251,
+      "Observed up": 0.5198412698412699,
+      "Count": 504
+     },
+     "+ Technicals": {
+      "Brier": 0.24830925416641175,
+      "Accuracy": 0.49603174603174605,
+      "Mean estimate": 0.5339927085879901,
+      "Observed up": 0.5198412698412699,
+      "Count": 504
+     },
+     "+ Regimes": {
+      "Brier": 0.24959924842194794,
+      "Accuracy": 0.5277777777777778,
+      "Mean estimate": 0.5306257441515811,
+      "Observed up": 0.5198412698412699,
+      "Count": 504
+     },
+     "Tuned": {
+      "Brier": 0.24990692838980116,
+      "Accuracy": 0.5257936507936508,
+      "Mean estimate": 0.5319092161259164,
+      "Observed up": 0.5198412698412699,
+      "Count": 504
+     },
+     "Calibrated": {
+      "Brier": 0.2558359266674093,
+      "Accuracy": 0.5079365079365079,
+      "Mean estimate": 0.5446610637030003,
+      "Observed up": 0.5198412698412699,
+      "Count": 504
+     }
+    },
+    "Above MA50 \u00b7 High vol": {
+     "Prior up rate": {
+      "Brier": 0.2498900310018375,
+      "Accuracy": 0.5165562913907285,
+      "Mean estimate": 0.5326358863066096,
+      "Observed up": 0.5165562913907285,
+      "Count": 151
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.24739628559579419,
+      "Accuracy": 0.5364238410596026,
+      "Mean estimate": 0.5339719000498554,
+      "Observed up": 0.5165562913907285,
+      "Count": 151
+     },
+     "Core logistic": {
+      "Brier": 0.24546836241950837,
+      "Accuracy": 0.5364238410596026,
+      "Mean estimate": 0.5364942098475973,
+      "Observed up": 0.5165562913907285,
+      "Count": 151
+     },
+     "+ Technicals": {
+      "Brier": 0.2468054797024292,
+      "Accuracy": 0.4768211920529801,
+      "Mean estimate": 0.5383476571560438,
+      "Observed up": 0.5165562913907285,
+      "Count": 151
+     },
+     "+ Regimes": {
+      "Brier": 0.247252829727232,
+      "Accuracy": 0.5562913907284768,
+      "Mean estimate": 0.5087812169956772,
+      "Observed up": 0.5165562913907285,
+      "Count": 151
+     },
+     "Tuned": {
+      "Brier": 0.24784057328455303,
+      "Accuracy": 0.5298013245033113,
+      "Mean estimate": 0.515780707597509,
+      "Observed up": 0.5165562913907285,
+      "Count": 151
+     },
+     "Calibrated": {
+      "Brier": 0.25254202106419554,
+      "Accuracy": 0.5165562913907285,
+      "Mean estimate": 0.5369966300427464,
+      "Observed up": 0.5165562913907285,
+      "Count": 151
+     }
+    },
+    "Above MA50 \u00b7 Normal vol": {
+     "Prior up rate": {
+      "Brier": 0.2487112032572939,
+      "Accuracy": 0.5369458128078818,
+      "Mean estimate": 0.532504200677805,
+      "Observed up": 0.5369458128078818,
+      "Count": 203
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.2468470400435033,
+      "Accuracy": 0.5172413793103449,
+      "Mean estimate": 0.5231053393531909,
+      "Observed up": 0.5369458128078818,
+      "Count": 203
+     },
+     "Core logistic": {
+      "Brier": 0.24875155256323614,
+      "Accuracy": 0.5172413793103449,
+      "Mean estimate": 0.5266250732688784,
+      "Observed up": 0.5369458128078818,
+      "Count": 203
+     },
+     "+ Technicals": {
+      "Brier": 0.2480107847320387,
+      "Accuracy": 0.5073891625615764,
+      "Mean estimate": 0.5275961660583466,
+      "Observed up": 0.5369458128078818,
+      "Count": 203
+     },
+     "+ Regimes": {
+      "Brier": 0.2483306206624391,
+      "Accuracy": 0.5172413793103449,
+      "Mean estimate": 0.5321891831853004,
+      "Observed up": 0.5369458128078818,
+      "Count": 203
+     },
+     "Tuned": {
+      "Brier": 0.24913010917209275,
+      "Accuracy": 0.5123152709359606,
+      "Mean estimate": 0.5331874116501771,
+      "Observed up": 0.5369458128078818,
+      "Count": 203
+     },
+     "Calibrated": {
+      "Brier": 0.25068709679677786,
+      "Accuracy": 0.5172413793103449,
+      "Mean estimate": 0.5360173696030281,
+      "Observed up": 0.5369458128078818,
+      "Count": 203
+     }
+    },
+    "At or below MA50 \u00b7 High vol": {
+     "Prior up rate": {
+      "Brier": 0.2520519455198068,
+      "Accuracy": 0.4959349593495935,
+      "Mean estimate": 0.53359988649856,
+      "Observed up": 0.4959349593495935,
+      "Count": 123
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.24804104339184763,
+      "Accuracy": 0.5365853658536586,
+      "Mean estimate": 0.5372420273719849,
+      "Observed up": 0.4959349593495935,
+      "Count": 123
+     },
+     "Core logistic": {
+      "Brier": 0.2505773322589874,
+      "Accuracy": 0.5203252032520326,
+      "Mean estimate": 0.5404911493884436,
+      "Observed up": 0.4959349593495935,
+      "Count": 123
+     },
+     "+ Technicals": {
+      "Brier": 0.24828561780720426,
+      "Accuracy": 0.5203252032520326,
+      "Mean estimate": 0.5402901173467788,
+      "Observed up": 0.4959349593495935,
+      "Count": 123
+     },
+     "+ Regimes": {
+      "Brier": 0.2517789133637002,
+      "Accuracy": 0.5121951219512195,
+      "Mean estimate": 0.5457091606459009,
+      "Observed up": 0.4959349593495935,
+      "Count": 123
+     },
+     "Tuned": {
+      "Brier": 0.25187869570220817,
+      "Accuracy": 0.5447154471544715,
+      "Mean estimate": 0.5423209270367324,
+      "Observed up": 0.4959349593495935,
+      "Count": 123
+     },
+     "Calibrated": {
+      "Brier": 0.26451840561308293,
+      "Accuracy": 0.4796747967479675,
+      "Mean estimate": 0.5616624206135052,
+      "Observed up": 0.4959349593495935,
+      "Count": 123
+     }
+    },
+    "At or below MA50 \u00b7 Normal vol": {
+     "Prior up rate": {
+      "Brier": 0.2502307313568871,
+      "Accuracy": 0.5185185185185185,
+      "Mean estimate": 0.5346350843162982,
+      "Observed up": 0.5185185185185185,
+      "Count": 27
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.25518943957368406,
+      "Accuracy": 0.4444444444444444,
+      "Mean estimate": 0.5229029822258335,
+      "Observed up": 0.5185185185185185,
+      "Count": 27
+     },
+     "Core logistic": {
+      "Brier": 0.2530268717701966,
+      "Accuracy": 0.5185185185185185,
+      "Mean estimate": 0.5237371453963453,
+      "Observed up": 0.5185185185185185,
+      "Count": 27
+     },
+     "+ Technicals": {
+      "Brier": 0.2590709768116571,
+      "Accuracy": 0.4074074074074074,
+      "Mean estimate": 0.5290415834920833,
+      "Observed up": 0.5185185185185185,
+      "Count": 27
+     },
+     "+ Regimes": {
+      "Brier": 0.2623304288014617,
+      "Accuracy": 0.5185185185185185,
+      "Mean estimate": 0.5723251977773299,
+      "Observed up": 0.5185185185185185,
+      "Count": 27
+     },
+     "Tuned": {
+      "Brier": 0.2583212447846611,
+      "Accuracy": 0.5185185185185185,
+      "Mean estimate": 0.5650681292494059,
+      "Observed up": 0.5185185185185185,
+      "Count": 27
+     },
+     "Calibrated": {
+      "Brier": 0.27341545627872804,
+      "Accuracy": 0.5185185185185185,
+      "Mean estimate": 0.5750622668511682,
+      "Observed up": 0.5185185185185185,
+      "Count": 27
+     }
+    }
+   }
+  },
+  "MSFT": {
+   "importance": {
+    "ret1": -0.0004902818657255038,
+    "ret5": -0.0003435023429906939,
+    "ret20": -0.0010942909209982928,
+    "vol20": 1.5764882876911912e-05,
+    "trend50": -0.0013352670156247075,
+    "RSI 14": -0.00041367684217775286,
+    "MACD histogram": 0.00026278311971611804,
+    "Bollinger %B": 0.00034907542211749104,
+    "SPY above MA50": -0.00020195786813832078,
+    "High SPY volatility": 0.00016110686070818989
+   },
+   "blocks": [
+    {
+     "Through": "2025-03-19",
+     "Alpha": 100.0,
+     "Prior up rate": 0.25290830381739476,
+     "Core logistic": 0.2626263203140025,
+     "+ Technicals": 0.2624413178675161,
+     "+ Regimes": 0.26125962066806735,
+     "Tuned": 0.25816579527810907,
+     "Calibrated": 0.2604886087851594
+    },
+    {
+     "Through": "2025-06-18",
+     "Alpha": 10.0,
+     "Prior up rate": 0.24611455731252066,
+     "Core logistic": 0.2759811626706162,
+     "+ Technicals": 0.277132639026663,
+     "+ Regimes": 0.2897527053905175,
+     "Tuned": 0.2897527053905175,
+     "Calibrated": 0.2377792315311903
+    },
+    {
+     "Through": "2025-09-18",
+     "Alpha": 10.0,
+     "Prior up rate": 0.24945103546461067,
+     "Core logistic": 0.24911103175264862,
+     "+ Technicals": 0.2486490340686583,
+     "+ Regimes": 0.24875308113351408,
+     "Tuned": 0.24875308113351408,
+     "Calibrated": 0.2514201771542033
+    },
+    {
+     "Through": "2025-12-17",
+     "Alpha": 100.0,
+     "Prior up rate": 0.2494483031999925,
+     "Core logistic": 0.2478196475001843,
+     "+ Technicals": 0.24976165001847986,
+     "+ Regimes": 0.24945765058739552,
+     "Tuned": 0.24857313036712653,
+     "Calibrated": 0.25068120349587075
+    },
+    {
+     "Through": "2026-03-20",
+     "Alpha": 100.0,
+     "Prior up rate": 0.25466924378489386,
+     "Core logistic": 0.254004301766655,
+     "+ Technicals": 0.254870864952319,
+     "+ Regimes": 0.2572516335679714,
+     "Tuned": 0.256082119486901,
+     "Calibrated": 0.25379163125443455
+    },
+    {
+     "Through": "2026-06-22",
+     "Alpha": 100.0,
+     "Prior up rate": 0.2520655737090047,
+     "Core logistic": 0.24968590525013207,
+     "+ Technicals": 0.24924994155299443,
+     "+ Regimes": 0.24924982994285758,
+     "Tuned": 0.2504137681890877,
+     "Calibrated": 0.24807046249001574
+    },
+    {
+     "Through": "2026-09-21",
+     "Alpha": 100.0,
+     "Prior up rate": 0.24735097244149923,
+     "Core logistic": 0.26816075662755656,
+     "+ Technicals": 0.2711445256071657,
+     "+ Regimes": 0.271125702773293,
+     "Tuned": 0.26098110962362886,
+     "Calibrated": 0.2673189715429773
+    },
+    {
+     "Through": "2026-12-18",
+     "Alpha": 100.0,
+     "Prior up rate": 0.2514439141039977,
+     "Core logistic": 0.25510130429978467,
+     "+ Technicals": 0.2555399964214742,
+     "+ Regimes": 0.2555135822205995,
+     "Tuned": 0.2541189698176281,
+     "Calibrated": 0.24921640178096832
+    }
+   ],
+   "scores": {
+    "All sessions": {
+     "Prior up rate": {
+      "Brier": 0.25043148797923925,
+      "Accuracy": 0.5079365079365079,
+      "Mean estimate": 0.523734207731436,
+      "Observed up": 0.5079365079365079,
+      "Count": 504
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.2555950093959127,
+      "Accuracy": 0.48412698412698413,
+      "Mean estimate": 0.5206830936338654,
+      "Observed up": 0.5079365079365079,
+      "Count": 504
+     },
+     "Core logistic": {
+      "Brier": 0.25781130377269745,
+      "Accuracy": 0.45634920634920634,
+      "Mean estimate": 0.5206513436345955,
+      "Observed up": 0.5079365079365079,
+      "Count": 504
+     },
+     "+ Technicals": {
+      "Brier": 0.2585987461894088,
+      "Accuracy": 0.4583333333333333,
+      "Mean estimate": 0.5209452341780274,
+      "Observed up": 0.5079365079365079,
+      "Count": 504
+     },
+     "+ Regimes": {
+      "Brier": 0.26029547578552703,
+      "Accuracy": 0.4662698412698413,
+      "Mean estimate": 0.5172404490894241,
+      "Observed up": 0.5079365079365079,
+      "Count": 504
+     },
+     "Tuned": {
+      "Brier": 0.2583550849108141,
+      "Accuracy": 0.4603174603174603,
+      "Mean estimate": 0.5171597665445877,
+      "Observed up": 0.5079365079365079,
+      "Count": 504
+     },
+     "Calibrated": {
+      "Brier": 0.25234583600435245,
+      "Accuracy": 0.5,
+      "Mean estimate": 0.5105794744122554,
+      "Observed up": 0.5079365079365079,
+      "Count": 504
+     }
+    },
+    "Above MA50 \u00b7 High vol": {
+     "Prior up rate": {
+      "Brier": 0.2481718306855836,
+      "Accuracy": 0.5629139072847682,
+      "Mean estimate": 0.5230943456371568,
+      "Observed up": 0.5629139072847682,
+      "Count": 151
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.2608236415171509,
+      "Accuracy": 0.4370860927152318,
+      "Mean estimate": 0.49684372164967955,
+      "Observed up": 0.5629139072847682,
+      "Count": 151
+     },
+     "Core logistic": {
+      "Brier": 0.2609766735782848,
+      "Accuracy": 0.4370860927152318,
+      "Mean estimate": 0.4981264759332393,
+      "Observed up": 0.5629139072847682,
+      "Count": 151
+     },
+     "+ Technicals": {
+      "Brier": 0.2619551497009419,
+      "Accuracy": 0.4503311258278146,
+      "Mean estimate": 0.4982593713217257,
+      "Observed up": 0.5629139072847682,
+      "Count": 151
+     },
+     "+ Regimes": {
+      "Brier": 0.26588108805203026,
+      "Accuracy": 0.4768211920529801,
+      "Mean estimate": 0.4843469002625005,
+      "Observed up": 0.5629139072847682,
+      "Count": 151
+     },
+     "Tuned": {
+      "Brier": 0.26484369757979515,
+      "Accuracy": 0.44370860927152317,
+      "Mean estimate": 0.48748159729875745,
+      "Observed up": 0.5629139072847682,
+      "Count": 151
+     },
+     "Calibrated": {
+      "Brier": 0.25217324755159315,
+      "Accuracy": 0.5099337748344371,
+      "Mean estimate": 0.5103934282859093,
+      "Observed up": 0.5629139072847682,
+      "Count": 151
+     }
+    },
+    "Above MA50 \u00b7 Normal vol": {
+     "Prior up rate": {
+      "Brier": 0.25043964528254353,
+      "Accuracy": 0.5024630541871922,
+      "Mean estimate": 0.5246260405615246,
+      "Observed up": 0.5024630541871922,
+      "Count": 203
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.25094998251960166,
+      "Accuracy": 0.541871921182266,
+      "Mean estimate": 0.5309228944675431,
+      "Observed up": 0.5024630541871922,
+      "Count": 203
+     },
+     "Core logistic": {
+      "Brier": 0.25402233403198454,
+      "Accuracy": 0.4876847290640394,
+      "Mean estimate": 0.5258227549317902,
+      "Observed up": 0.5024630541871922,
+      "Count": 203
+     },
+     "+ Technicals": {
+      "Brier": 0.25490409469935194,
+      "Accuracy": 0.4827586206896552,
+      "Mean estimate": 0.5250604072093311,
+      "Observed up": 0.5024630541871922,
+      "Count": 203
+     },
+     "+ Regimes": {
+      "Brier": 0.2555746337252175,
+      "Accuracy": 0.4827586206896552,
+      "Mean estimate": 0.5283366509553108,
+      "Observed up": 0.5024630541871922,
+      "Count": 203
+     },
+     "Tuned": {
+      "Brier": 0.25325629448738685,
+      "Accuracy": 0.4975369458128079,
+      "Mean estimate": 0.5268963198483873,
+      "Observed up": 0.5024630541871922,
+      "Count": 203
+     },
+     "Calibrated": {
+      "Brier": 0.25027746885585467,
+      "Accuracy": 0.5221674876847291,
+      "Mean estimate": 0.5018467879908421,
+      "Observed up": 0.5024630541871922,
+      "Count": 203
+     }
+    },
+    "At or below MA50 \u00b7 High vol": {
+     "Prior up rate": {
+      "Brier": 0.2525558698193547,
+      "Accuracy": 0.45528455284552843,
+      "Mean estimate": 0.5233713574195578,
+      "Observed up": 0.45528455284552843,
+      "Count": 123
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.25459951300403083,
+      "Accuracy": 0.4634146341463415,
+      "Mean estimate": 0.5356906910129663,
+      "Observed up": 0.45528455284552843,
+      "Count": 123
+     },
+     "Core logistic": {
+      "Brier": 0.25879176800668274,
+      "Accuracy": 0.44715447154471544,
+      "Mean estimate": 0.5391101808496329,
+      "Observed up": 0.45528455284552843,
+      "Count": 123
+     },
+     "+ Technicals": {
+      "Brier": 0.2586371650828391,
+      "Accuracy": 0.43902439024390244,
+      "Mean estimate": 0.5405561462308097,
+      "Observed up": 0.45528455284552843,
+      "Count": 123
+     },
+     "+ Regimes": {
+      "Brier": 0.2579400746225831,
+      "Accuracy": 0.44715447154471544,
+      "Mean estimate": 0.5346899998139435,
+      "Observed up": 0.45528455284552843,
+      "Count": 123
+     },
+     "Tuned": {
+      "Brier": 0.2572547673761707,
+      "Accuracy": 0.43902439024390244,
+      "Mean estimate": 0.5340570965733819,
+      "Observed up": 0.45528455284552843,
+      "Count": 123
+     },
+     "Calibrated": {
+      "Brier": 0.25163491529448134,
+      "Accuracy": 0.4878048780487805,
+      "Mean estimate": 0.5264504777818901,
+      "Observed up": 0.45528455284552843,
+      "Count": 123
+     }
+    },
+    "At or below MA50 \u00b7 Normal vol": {
+     "Prior up rate": {
+      "Brier": 0.25332976029172216,
+      "Accuracy": 0.48148148148148145,
+      "Mean estimate": 0.5222604188458525,
+      "Observed up": 0.48148148148148145,
+      "Count": 27
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.2658121598324184,
+      "Accuracy": 0.4074074074074074,
+      "Mean estimate": 0.5086509129948312,
+      "Observed up": 0.48148148148148145,
+      "Count": 27
+     },
+     "Core logistic": {
+      "Brier": 0.26412955991865483,
+      "Accuracy": 0.37037037037037035,
+      "Mean estimate": 0.5236521418614352,
+      "Observed up": 0.48148148148148145,
+      "Count": 27
+     },
+     "+ Technicals": {
+      "Brier": 0.2674310350171171,
+      "Accuracy": 0.4074074074074074,
+      "Mean estimate": 0.5275394187504227,
+      "Observed up": 0.48148148148148145,
+      "Count": 27
+     },
+     "+ Regimes": {
+      "Brier": 0.27528132130563593,
+      "Accuracy": 0.37037037037037035,
+      "Mean estimate": 0.5382812696440397,
+      "Observed up": 0.48148148148148145,
+      "Count": 27
+     },
+     "Tuned": {
+      "Brier": 0.2654148256404708,
+      "Accuracy": 0.37037037037037035,
+      "Mean estimate": 0.5329564940226384,
+      "Observed up": 0.48148148148148145,
+      "Count": 27
+     },
+     "Calibrated": {
+      "Brier": 0.27210074840531023,
+      "Accuracy": 0.3333333333333333,
+      "Mean estimate": 0.5049755816033691,
+      "Observed up": 0.48148148148148145,
+      "Count": 27
+     }
+    }
+   }
+  },
+  "NVDA": {
+   "importance": {
+    "ret1": -0.000906124831438572,
+    "ret5": 0.0006439695913521074,
+    "ret20": -2.4427986620605135e-05,
+    "vol20": 5.5604657617117775e-05,
+    "trend50": 0.00015585926956700885,
+    "RSI 14": 7.564216181286249e-05,
+    "MACD histogram": -0.0003458819774791351,
+    "Bollinger %B": -0.0001897444397224203,
+    "SPY above MA50": 0.00018484981959730404,
+    "High SPY volatility": -0.00018152295244639252
+   },
+   "blocks": [
+    {
+     "Through": "2025-03-19",
+     "Alpha": 100.0,
+     "Prior up rate": 0.2501408633940565,
+     "Core logistic": 0.25534016649257574,
+     "+ Technicals": 0.2586925507750746,
+     "+ Regimes": 0.26281153249183,
+     "Tuned": 0.2560933989461041,
+     "Calibrated": 0.24783452046672147
+    },
+    {
+     "Through": "2025-06-18",
+     "Alpha": 100.0,
+     "Prior up rate": 0.2484928916048712,
+     "Core logistic": 0.2544032038768187,
+     "+ Technicals": 0.25497038975992575,
+     "+ Regimes": 0.25864099709963967,
+     "Tuned": 0.2542564026273562,
+     "Calibrated": 0.24561386708523741
+    },
+    {
+     "Through": "2025-09-18",
+     "Alpha": 100.0,
+     "Prior up rate": 0.2469834687286934,
+     "Core logistic": 0.24786971768365212,
+     "+ Technicals": 0.24732872677941564,
+     "+ Regimes": 0.24714750558023665,
+     "Tuned": 0.2471523028549643,
+     "Calibrated": 0.247084381571498
+    },
+    {
+     "Through": "2025-12-17",
+     "Alpha": 100.0,
+     "Prior up rate": 0.25153081258855675,
+     "Core logistic": 0.25180991580189416,
+     "+ Technicals": 0.2524418374863757,
+     "+ Regimes": 0.25231571983361945,
+     "Tuned": 0.25197471940670024,
+     "Calibrated": 0.2515862697266395
+    },
+    {
+     "Through": "2026-03-20",
+     "Alpha": 100.0,
+     "Prior up rate": 0.251305097804991,
+     "Core logistic": 0.25048917581488445,
+     "+ Technicals": 0.2523800529836217,
+     "+ Regimes": 0.25333009253292876,
+     "Tuned": 0.25122677318080383,
+     "Calibrated": 0.2505263827656252
+    },
+    {
+     "Through": "2026-06-22",
+     "Alpha": 100.0,
+     "Prior up rate": 0.2470868777567738,
+     "Core logistic": 0.2483727231516714,
+     "+ Technicals": 0.2482882224754538,
+     "+ Regimes": 0.24866451285701358,
+     "Tuned": 0.24759503217942355,
+     "Calibrated": 0.2494484310660457
+    },
+    {
+     "Through": "2026-09-21",
+     "Alpha": 100.0,
+     "Prior up rate": 0.25255553454570523,
+     "Core logistic": 0.2505190604300875,
+     "+ Technicals": 0.25074962705523945,
+     "+ Regimes": 0.24981869256289246,
+     "Tuned": 0.2502716792019112,
+     "Calibrated": 0.25136697326096547
+    },
+    {
+     "Through": "2026-12-18",
+     "Alpha": 100.0,
+     "Prior up rate": 0.2598977926776807,
+     "Core logistic": 0.27365311863194813,
+     "+ Technicals": 0.27393513493684973,
+     "+ Regimes": 0.27336844797819787,
+     "Tuned": 0.2708368606805125,
+     "Calibrated": 0.2577367731531503
+    }
+   ],
+   "scores": {
+    "All sessions": {
+     "Prior up rate": {
+      "Brier": 0.25099916738766603,
+      "Accuracy": 0.5099206349206349,
+      "Mean estimate": 0.5455094245269911,
+      "Observed up": 0.5099206349206349,
+      "Count": 504
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.25283757849417726,
+      "Accuracy": 0.5059523809523809,
+      "Mean estimate": 0.5530558089193859,
+      "Observed up": 0.5099206349206349,
+      "Count": 504
+     },
+     "Core logistic": {
+      "Brier": 0.25405713523544154,
+      "Accuracy": 0.5119047619047619,
+      "Mean estimate": 0.5601235728377859,
+      "Observed up": 0.5099206349206349,
+      "Count": 504
+     },
+     "+ Technicals": {
+      "Brier": 0.2548483177814946,
+      "Accuracy": 0.5079365079365079,
+      "Mean estimate": 0.5612519935369636,
+      "Observed up": 0.5099206349206349,
+      "Count": 504
+     },
+     "+ Regimes": {
+      "Brier": 0.25576218761704483,
+      "Accuracy": 0.503968253968254,
+      "Mean estimate": 0.558063884128024,
+      "Observed up": 0.5099206349206349,
+      "Count": 504
+     },
+     "Tuned": {
+      "Brier": 0.25367589613472197,
+      "Accuracy": 0.5079365079365079,
+      "Mean estimate": 0.5542924688152085,
+      "Observed up": 0.5099206349206349,
+      "Count": 504
+     },
+     "Calibrated": {
+      "Brier": 0.2501496998869854,
+      "Accuracy": 0.5178571428571429,
+      "Mean estimate": 0.5285734963114425,
+      "Observed up": 0.5099206349206349,
+      "Count": 504
+     }
+    },
+    "Above MA50 \u00b7 High vol": {
+     "Prior up rate": {
+      "Brier": 0.24738731688981197,
+      "Accuracy": 0.5496688741721855,
+      "Mean estimate": 0.5460292214903957,
+      "Observed up": 0.5496688741721855,
+      "Count": 151
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.2482579388607787,
+      "Accuracy": 0.5496688741721855,
+      "Mean estimate": 0.547110585754473,
+      "Observed up": 0.5496688741721855,
+      "Count": 151
+     },
+     "Core logistic": {
+      "Brier": 0.24839808871106295,
+      "Accuracy": 0.543046357615894,
+      "Mean estimate": 0.5564951661924286,
+      "Observed up": 0.5496688741721855,
+      "Count": 151
+     },
+     "+ Technicals": {
+      "Brier": 0.24933773868351997,
+      "Accuracy": 0.543046357615894,
+      "Mean estimate": 0.5568138632401733,
+      "Observed up": 0.5496688741721855,
+      "Count": 151
+     },
+     "+ Regimes": {
+      "Brier": 0.25101160821855234,
+      "Accuracy": 0.5298013245033113,
+      "Mean estimate": 0.5386194124775857,
+      "Observed up": 0.5496688741721855,
+      "Count": 151
+     },
+     "Tuned": {
+      "Brier": 0.2491389478302817,
+      "Accuracy": 0.543046357615894,
+      "Mean estimate": 0.5428163295040067,
+      "Observed up": 0.5496688741721855,
+      "Count": 151
+     },
+     "Calibrated": {
+      "Brier": 0.24805843724704907,
+      "Accuracy": 0.5496688741721855,
+      "Mean estimate": 0.5335187034113587,
+      "Observed up": 0.5496688741721855,
+      "Count": 151
+     }
+    },
+    "Above MA50 \u00b7 Normal vol": {
+     "Prior up rate": {
+      "Brier": 0.25298821018312606,
+      "Accuracy": 0.4876847290640394,
+      "Mean estimate": 0.5453783336563633,
+      "Observed up": 0.4876847290640394,
+      "Count": 203
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.2546523913267676,
+      "Accuracy": 0.4827586206896552,
+      "Mean estimate": 0.5591001128484065,
+      "Observed up": 0.4876847290640394,
+      "Count": 203
+     },
+     "Core logistic": {
+      "Brier": 0.25362818030389095,
+      "Accuracy": 0.49261083743842365,
+      "Mean estimate": 0.5531431491834543,
+      "Observed up": 0.4876847290640394,
+      "Count": 203
+     },
+     "+ Technicals": {
+      "Brier": 0.25421113094824527,
+      "Accuracy": 0.4876847290640394,
+      "Mean estimate": 0.5561093768209119,
+      "Observed up": 0.4876847290640394,
+      "Count": 203
+     },
+     "+ Regimes": {
+      "Brier": 0.25404962313286983,
+      "Accuracy": 0.4876847290640394,
+      "Mean estimate": 0.5537370368814594,
+      "Observed up": 0.4876847290640394,
+      "Count": 203
+     },
+     "Tuned": {
+      "Brier": 0.25310011641933455,
+      "Accuracy": 0.4876847290640394,
+      "Mean estimate": 0.5480927284214226,
+      "Observed up": 0.4876847290640394,
+      "Count": 203
+     },
+     "Calibrated": {
+      "Brier": 0.25112497040380094,
+      "Accuracy": 0.49261083743842365,
+      "Mean estimate": 0.5299955879498204,
+      "Observed up": 0.4876847290640394,
+      "Count": 203
+     }
+    },
+    "At or below MA50 \u00b7 High vol": {
+     "Prior up rate": {
+      "Brier": 0.2544606681683503,
+      "Accuracy": 0.4715447154471545,
+      "Mean estimate": 0.5452350218269049,
+      "Observed up": 0.4715447154471545,
+      "Count": 123
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.25989254694392194,
+      "Accuracy": 0.4634146341463415,
+      "Mean estimate": 0.5488242950965221,
+      "Observed up": 0.4715447154471545,
+      "Count": 123
+     },
+     "Core logistic": {
+      "Brier": 0.2650236438771376,
+      "Accuracy": 0.4796747967479675,
+      "Mean estimate": 0.5740093468864977,
+      "Observed up": 0.4715447154471545,
+      "Count": 123
+     },
+     "+ Technicals": {
+      "Brier": 0.2654834978126285,
+      "Accuracy": 0.4715447154471545,
+      "Mean estimate": 0.5726994627579258,
+      "Observed up": 0.4715447154471545,
+      "Count": 123
+     },
+     "+ Regimes": {
+      "Brier": 0.26750963406503175,
+      "Accuracy": 0.4715447154471545,
+      "Mean estimate": 0.5799174478293119,
+      "Observed up": 0.4715447154471545,
+      "Count": 123
+     },
+     "Tuned": {
+      "Brier": 0.26367196484990363,
+      "Accuracy": 0.4715447154471545,
+      "Mean estimate": 0.5729950919455764,
+      "Observed up": 0.4715447154471545,
+      "Count": 123
+     },
+     "Calibrated": {
+      "Brier": 0.25280463046768864,
+      "Accuracy": 0.4959349593495935,
+      "Mean estimate": 0.5218626958626071,
+      "Observed up": 0.4715447154471545,
+      "Count": 123
+     }
+    },
+    "At or below MA50 \u00b7 Normal vol": {
+     "Prior up rate": {
+      "Brier": 0.24047506152371897,
+      "Accuracy": 0.6296296296296297,
+      "Mean estimate": 0.5448380777630655,
+      "Observed up": 0.6296296296296297,
+      "Count": 27
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.23266563257968673,
+      "Accuracy": 0.6296296296296297,
+      "Mean estimate": 0.5601377052350478,
+      "Observed up": 0.6296296296296297,
+      "Count": 27
+     },
+     "Core logistic": {
+      "Brier": 0.23897244313756402,
+      "Accuracy": 0.6296296296296297,
+      "Mean estimate": 0.5696408023669243,
+      "Observed up": 0.6296296296296297,
+      "Count": 27
+     },
+     "+ Technicals": {
+      "Brier": 0.24200828915609882,
+      "Accuracy": 0.6296296296296297,
+      "Mean estimate": 0.5725879251664291,
+      "Observed up": 0.6296296296296297,
+      "Count": 27
+     },
+     "+ Regimes": {
+      "Brier": 0.2416900456302852,
+      "Accuracy": 0.6296296296296297,
+      "Mean estimate": 0.5997852498691494,
+      "Observed up": 0.6296296296296297,
+      "Count": 27
+     },
+     "Tuned": {
+      "Brier": 0.237840563698677,
+      "Accuracy": 0.6296296296296297,
+      "Mean estimate": 0.5798858647742753,
+      "Observed up": 0.6296296296296297,
+      "Count": 27
+     },
+     "Calibrated": {
+      "Brier": 0.24241800663847923,
+      "Accuracy": 0.6296296296296297,
+      "Mean estimate": 0.520796369664355,
+      "Observed up": 0.6296296296296297,
+      "Count": 27
+     }
+    }
+   }
+  },
+  "GLD": {
+   "importance": {
+    "ret1": 0.005097572315530704,
+    "ret5": -0.0007494619781826493,
+    "ret20": 0.0017331906906293444,
+    "vol20": -0.0018630844536644854,
+    "trend50": -0.0030950848167913617,
+    "RSI 14": 0.00992521621112193,
+    "MACD histogram": -0.0020560648146938226,
+    "Bollinger %B": 0.0008416681979874358,
+    "SPY above MA50": -0.00020363151663366566,
+    "High SPY volatility": -5.592497863981735e-05
+   },
+   "blocks": [
+    {
+     "Through": "2025-03-19",
+     "Alpha": 100.0,
+     "Prior up rate": 0.24074220795483,
+     "Core logistic": 0.2400932345228921,
+     "+ Technicals": 0.2390671185604256,
+     "+ Regimes": 0.24129705058886827,
+     "Tuned": 0.2423223486961134,
+     "Calibrated": 0.2346617451359265
+    },
+    {
+     "Through": "2025-06-18",
+     "Alpha": 100.0,
+     "Prior up rate": 0.24981740966313737,
+     "Core logistic": 0.2520975084068027,
+     "+ Technicals": 0.24361529023726786,
+     "+ Regimes": 0.24419037375413993,
+     "Tuned": 0.24642466382247702,
+     "Calibrated": 0.2586611025808443
+    },
+    {
+     "Through": "2025-09-18",
+     "Alpha": 100.0,
+     "Prior up rate": 0.24710490140976274,
+     "Core logistic": 0.24831760645913503,
+     "+ Technicals": 0.24949957459454816,
+     "+ Regimes": 0.2495890101998887,
+     "Tuned": 0.2476773647023399,
+     "Calibrated": 0.24844571511092206
+    },
+    {
+     "Through": "2025-12-17",
+     "Alpha": 1.0,
+     "Prior up rate": 0.2389193339313573,
+     "Core logistic": 0.24721588188553614,
+     "+ Technicals": 0.25210747048188703,
+     "+ Regimes": 0.2521950562081339,
+     "Tuned": 0.2593160462830798,
+     "Calibrated": 0.24985551891809557
+    },
+    {
+     "Through": "2026-03-20",
+     "Alpha": 1.0,
+     "Prior up rate": 0.24693659237514567,
+     "Core logistic": 0.24952124925290656,
+     "+ Technicals": 0.2605450966464034,
+     "+ Regimes": 0.2605108330303573,
+     "Tuned": 0.26811358189544865,
+     "Calibrated": 0.24918225171187536
+    },
+    {
+     "Through": "2026-06-22",
+     "Alpha": 1.0,
+     "Prior up rate": 0.255042589341975,
+     "Core logistic": 0.24566076700797285,
+     "+ Technicals": 0.24404420803064336,
+     "+ Regimes": 0.24635196197875794,
+     "Tuned": 0.2464808240833211,
+     "Calibrated": 0.2655298933284242
+    },
+    {
+     "Through": "2026-09-21",
+     "Alpha": 100.0,
+     "Prior up rate": 0.24406063932334027,
+     "Core logistic": 0.24820923130744627,
+     "+ Technicals": 0.2526683087755783,
+     "+ Regimes": 0.25246347590365087,
+     "Tuned": 0.24612794351092693,
+     "Calibrated": 0.24769792622571835
+    },
+    {
+     "Through": "2026-12-18",
+     "Alpha": 100.0,
+     "Prior up rate": 0.2593425716677731,
+     "Core logistic": 0.2475188873312172,
+     "+ Technicals": 0.24778799479733762,
+     "+ Regimes": 0.24584372126389456,
+     "Tuned": 0.2486523043128162,
+     "Calibrated": 0.25279947164491323
+    }
+   ],
+   "scores": {
+    "All sessions": {
+     "Prior up rate": {
+      "Brier": 0.2477457807084152,
+      "Accuracy": 0.5555555555555556,
+      "Mean estimate": 0.5444282467868471,
+      "Observed up": 0.5555555555555556,
+      "Count": 504
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.24800582694292253,
+      "Accuracy": 0.5396825396825397,
+      "Mean estimate": 0.5305805254955553,
+      "Observed up": 0.5555555555555556,
+      "Count": 504
+     },
+     "Core logistic": {
+      "Brier": 0.24732929577173857,
+      "Accuracy": 0.5357142857142857,
+      "Mean estimate": 0.5328679630411424,
+      "Observed up": 0.5555555555555556,
+      "Count": 504
+     },
+     "+ Technicals": {
+      "Brier": 0.24866688276551135,
+      "Accuracy": 0.5257936507936508,
+      "Mean estimate": 0.5322613013495846,
+      "Observed up": 0.5555555555555556,
+      "Count": 504
+     },
+     "+ Regimes": {
+      "Brier": 0.24905518536596144,
+      "Accuracy": 0.5317460317460317,
+      "Mean estimate": 0.5309662177321186,
+      "Observed up": 0.5555555555555556,
+      "Count": 504
+     },
+     "Tuned": {
+      "Brier": 0.25063938466331537,
+      "Accuracy": 0.5218253968253969,
+      "Mean estimate": 0.5323077336079842,
+      "Observed up": 0.5555555555555556,
+      "Count": 504
+     },
+     "Calibrated": {
+      "Brier": 0.2508542030820899,
+      "Accuracy": 0.5376984126984127,
+      "Mean estimate": 0.5683310184933671,
+      "Observed up": 0.5555555555555556,
+      "Count": 504
+     }
+    },
+    "Above MA50 \u00b7 High vol": {
+     "Prior up rate": {
+      "Brier": 0.24479198624758222,
+      "Accuracy": 0.5827814569536424,
+      "Mean estimate": 0.5443530140859086,
+      "Observed up": 0.5827814569536424,
+      "Count": 151
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.2463155006385371,
+      "Accuracy": 0.5231788079470199,
+      "Mean estimate": 0.5351716674407508,
+      "Observed up": 0.5827814569536424,
+      "Count": 151
+     },
+     "Core logistic": {
+      "Brier": 0.24703388252833947,
+      "Accuracy": 0.5695364238410596,
+      "Mean estimate": 0.5331645013138219,
+      "Observed up": 0.5827814569536424,
+      "Count": 151
+     },
+     "+ Technicals": {
+      "Brier": 0.2490805252817706,
+      "Accuracy": 0.5231788079470199,
+      "Mean estimate": 0.5275460461645007,
+      "Observed up": 0.5827814569536424,
+      "Count": 151
+     },
+     "+ Regimes": {
+      "Brier": 0.24887573041144653,
+      "Accuracy": 0.5364238410596026,
+      "Mean estimate": 0.5332719994814998,
+      "Observed up": 0.5827814569536424,
+      "Count": 151
+     },
+     "Tuned": {
+      "Brier": 0.25152531175013715,
+      "Accuracy": 0.5099337748344371,
+      "Mean estimate": 0.5325343849816996,
+      "Observed up": 0.5827814569536424,
+      "Count": 151
+     },
+     "Calibrated": {
+      "Brier": 0.2503430863755547,
+      "Accuracy": 0.543046357615894,
+      "Mean estimate": 0.5613189862049627,
+      "Observed up": 0.5827814569536424,
+      "Count": 151
+     }
+    },
+    "Above MA50 \u00b7 Normal vol": {
+     "Prior up rate": {
+      "Brier": 0.24706758823922972,
+      "Accuracy": 0.5615763546798029,
+      "Mean estimate": 0.544607180333753,
+      "Observed up": 0.5615763546798029,
+      "Count": 203
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.25012925341538145,
+      "Accuracy": 0.5123152709359606,
+      "Mean estimate": 0.5224733630028339,
+      "Observed up": 0.5615763546798029,
+      "Count": 203
+     },
+     "Core logistic": {
+      "Brier": 0.24859472770710456,
+      "Accuracy": 0.5123152709359606,
+      "Mean estimate": 0.5304266236283705,
+      "Observed up": 0.5615763546798029,
+      "Count": 203
+     },
+     "+ Technicals": {
+      "Brier": 0.2504331716711889,
+      "Accuracy": 0.5073891625615764,
+      "Mean estimate": 0.5268747999343288,
+      "Observed up": 0.5615763546798029,
+      "Count": 203
+     },
+     "+ Regimes": {
+      "Brier": 0.2509033782727479,
+      "Accuracy": 0.5024630541871922,
+      "Mean estimate": 0.5263215065846848,
+      "Observed up": 0.5615763546798029,
+      "Count": 203
+     },
+     "Tuned": {
+      "Brier": 0.25109138417024673,
+      "Accuracy": 0.4975369458128079,
+      "Mean estimate": 0.5267491184002818,
+      "Observed up": 0.5615763546798029,
+      "Count": 203
+     },
+     "Calibrated": {
+      "Brier": 0.24907911518525233,
+      "Accuracy": 0.5369458128078818,
+      "Mean estimate": 0.5711472055880356,
+      "Observed up": 0.5615763546798029,
+      "Count": 203
+     }
+    },
+    "At or below MA50 \u00b7 High vol": {
+     "Prior up rate": {
+      "Brier": 0.2525124800742197,
+      "Accuracy": 0.5121951219512195,
+      "Mean estimate": 0.5444290824424289,
+      "Observed up": 0.5121951219512195,
+      "Count": 123
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.24462402828377627,
+      "Accuracy": 0.6016260162601627,
+      "Mean estimate": 0.5383657197306605,
+      "Observed up": 0.5121951219512195,
+      "Count": 123
+     },
+     "Core logistic": {
+      "Brier": 0.24357884094325388,
+      "Accuracy": 0.5447154471544715,
+      "Mean estimate": 0.5393835805835336,
+      "Observed up": 0.5121951219512195,
+      "Count": 123
+     },
+     "+ Technicals": {
+      "Brier": 0.24239143213153805,
+      "Accuracy": 0.5853658536585366,
+      "Mean estimate": 0.5503988195006273,
+      "Observed up": 0.5121951219512195,
+      "Count": 123
+     },
+     "+ Regimes": {
+      "Brier": 0.24325392822028807,
+      "Accuracy": 0.5853658536585366,
+      "Mean estimate": 0.5429128022051769,
+      "Observed up": 0.5121951219512195,
+      "Count": 123
+     },
+     "Tuned": {
+      "Brier": 0.2473518079536155,
+      "Accuracy": 0.5691056910569106,
+      "Mean estimate": 0.5456099985787597,
+      "Observed up": 0.5121951219512195,
+      "Count": 123
+     },
+     "Calibrated": {
+      "Brier": 0.25365817852421796,
+      "Accuracy": 0.5203252032520326,
+      "Mean estimate": 0.5780461595244973,
+      "Observed up": 0.5121951219512195,
+      "Count": 123
+     }
+    },
+    "At or below MA50 \u00b7 Normal vol": {
+     "Prior up rate": {
+      "Brier": 0.24764918859124718,
+      "Accuracy": 0.5555555555555556,
+      "Mean estimate": 0.5434998705714073,
+      "Observed up": 0.5555555555555556,
+      "Count": 27
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.25690008372544243,
+      "Accuracy": 0.5555555555555556,
+      "Mean estimate": 0.5303921055466665,
+      "Observed up": 0.5555555555555556,
+      "Count": 27
+     },
+     "Core logistic": {
+      "Brier": 0.25655265357831614,
+      "Accuracy": 0.48148148148148145,
+      "Mean estimate": 0.5198825431857335,
+      "Observed up": 0.5555555555555556,
+      "Count": 27
+     },
+     "+ Technicals": {
+      "Brier": 0.26166183684592076,
+      "Accuracy": 0.4074074074074074,
+      "Mean estimate": 0.5165038416335223,
+      "Observed up": 0.5555555555555556,
+      "Count": 27
+     },
+     "+ Regimes": {
+      "Brier": 0.26259108043899554,
+      "Accuracy": 0.48148148148148145,
+      "Mean estimate": 0.4985689373093903,
+      "Observed up": 0.5555555555555556,
+      "Count": 27
+     },
+     "Tuned": {
+      "Brier": 0.2572631270809423,
+      "Accuracy": 0.5555555555555556,
+      "Mean estimate": 0.5122335091015823,
+      "Observed up": 0.5555555555555556,
+      "Count": 27
+     },
+     "Calibrated": {
+      "Brier": 0.2542850359103534,
+      "Accuracy": 0.5925925925925926,
+      "Mean estimate": 0.5421150388082694,
+      "Observed up": 0.5555555555555556,
+      "Count": 27
+     }
+    }
+   }
+  },
+  "TLT": {
+   "importance": {
+    "ret1": 0.0003022523154718286,
+    "ret5": 5.0975622172488855e-05,
+    "ret20": -0.0004018449747714703,
+    "vol20": -5.768106221326619e-06,
+    "trend50": 0.00021571947726261795,
+    "RSI 14": 0.0011721285826979504,
+    "MACD histogram": -0.00014385088315454,
+    "Bollinger %B": -2.369648093525009e-05,
+    "SPY above MA50": -0.00014120772666584638,
+    "High SPY volatility": -0.00010408030409004426
+   },
+   "blocks": [
+    {
+     "Through": "2025-03-19",
+     "Alpha": 100.0,
+     "Prior up rate": 0.25022694477239926,
+     "Core logistic": 0.24762955397268377,
+     "+ Technicals": 0.24742530090888026,
+     "+ Regimes": 0.2493654860102373,
+     "Tuned": 0.2498742325413839,
+     "Calibrated": 0.2514775906499056
+    },
+    {
+     "Through": "2025-06-18",
+     "Alpha": 100.0,
+     "Prior up rate": 0.25088769566655106,
+     "Core logistic": 0.2551686145145622,
+     "+ Technicals": 0.2550506611588135,
+     "+ Regimes": 0.2556275244469044,
+     "Tuned": 0.25280865106621875,
+     "Calibrated": 0.25236154684230755
+    },
+    {
+     "Through": "2025-09-18",
+     "Alpha": 100.0,
+     "Prior up rate": 0.2500367818046315,
+     "Core logistic": 0.25212333076145027,
+     "+ Technicals": 0.24963520753236482,
+     "+ Regimes": 0.24954154225703853,
+     "Tuned": 0.25059679081342373,
+     "Calibrated": 0.25050326450828797
+    },
+    {
+     "Through": "2025-12-17",
+     "Alpha": 100.0,
+     "Prior up rate": 0.24998159499996317,
+     "Core logistic": 0.2505838799757933,
+     "+ Technicals": 0.2521136613098859,
+     "+ Regimes": 0.2526393668314146,
+     "Tuned": 0.24986394890057373,
+     "Calibrated": 0.2515063252674655
+    },
+    {
+     "Through": "2026-03-20",
+     "Alpha": 100.0,
+     "Prior up rate": 0.2499752811129094,
+     "Core logistic": 0.25056158114666666,
+     "+ Technicals": 0.252355533181644,
+     "+ Regimes": 0.2521530959282612,
+     "Tuned": 0.24938561949744675,
+     "Calibrated": 0.24997478102620652
+    },
+    {
+     "Through": "2026-06-22",
+     "Alpha": 100.0,
+     "Prior up rate": 0.24997021934167488,
+     "Core logistic": 0.247795620937921,
+     "+ Technicals": 0.24721290143369576,
+     "+ Regimes": 0.24769727476918083,
+     "Tuned": 0.2481833588335003,
+     "Calibrated": 0.2496277192824322
+    },
+    {
+     "Through": "2026-09-21",
+     "Alpha": 100.0,
+     "Prior up rate": 0.2498046239970239,
+     "Core logistic": 0.24760319369564235,
+     "+ Technicals": 0.2470976420944363,
+     "+ Regimes": 0.24785673308581485,
+     "Tuned": 0.24759474633004364,
+     "Calibrated": 0.24839556009050534
+    },
+    {
+     "Through": "2026-12-18",
+     "Alpha": 100.0,
+     "Prior up rate": 0.2505539733548464,
+     "Core logistic": 0.2558895609891846,
+     "+ Technicals": 0.2568250280422819,
+     "+ Regimes": 0.25690661811790594,
+     "Tuned": 0.25517820163924004,
+     "Calibrated": 0.25716195661554025
+    }
+   ],
+   "scores": {
+    "All sessions": {
+     "Prior up rate": {
+      "Brier": 0.25017963938125,
+      "Accuracy": 0.49206349206349204,
+      "Mean estimate": 0.4961081346330725,
+      "Observed up": 0.5079365079365079,
+      "Count": 504
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.24965264602558787,
+      "Accuracy": 0.5138888888888888,
+      "Mean estimate": 0.4929653522195448,
+      "Observed up": 0.5079365079365079,
+      "Count": 504
+     },
+     "Core logistic": {
+      "Brier": 0.250919416999238,
+      "Accuracy": 0.49404761904761907,
+      "Mean estimate": 0.5007378043009515,
+      "Observed up": 0.5079365079365079,
+      "Count": 504
+     },
+     "+ Technicals": {
+      "Brier": 0.25096449195775034,
+      "Accuracy": 0.48412698412698413,
+      "Mean estimate": 0.4997291829431491,
+      "Observed up": 0.5079365079365079,
+      "Count": 504
+     },
+     "+ Regimes": {
+      "Brier": 0.2514734551808447,
+      "Accuracy": 0.4861111111111111,
+      "Mean estimate": 0.4977772176017056,
+      "Observed up": 0.5079365079365079,
+      "Count": 504
+     },
+     "Tuned": {
+      "Brier": 0.25043569370272883,
+      "Accuracy": 0.503968253968254,
+      "Mean estimate": 0.4974142198748259,
+      "Observed up": 0.5079365079365079,
+      "Count": 504
+     },
+     "Calibrated": {
+      "Brier": 0.25137609303533137,
+      "Accuracy": 0.48412698412698413,
+      "Mean estimate": 0.5021044720690848,
+      "Observed up": 0.5079365079365079,
+      "Count": 504
+     }
+    },
+    "Above MA50 \u00b7 High vol": {
+     "Prior up rate": {
+      "Brier": 0.2498705102082286,
+      "Accuracy": 0.5165562913907285,
+      "Mean estimate": 0.496369992750098,
+      "Observed up": 0.48344370860927155,
+      "Count": 151
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.24684325614079614,
+      "Accuracy": 0.5364238410596026,
+      "Mean estimate": 0.4938525998197043,
+      "Observed up": 0.48344370860927155,
+      "Count": 151
+     },
+     "Core logistic": {
+      "Brier": 0.247686022170485,
+      "Accuracy": 0.5165562913907285,
+      "Mean estimate": 0.5043042830854152,
+      "Observed up": 0.48344370860927155,
+      "Count": 151
+     },
+     "+ Technicals": {
+      "Brier": 0.2497991201171218,
+      "Accuracy": 0.47019867549668876,
+      "Mean estimate": 0.503342174196852,
+      "Observed up": 0.48344370860927155,
+      "Count": 151
+     },
+     "+ Regimes": {
+      "Brier": 0.2503884713495303,
+      "Accuracy": 0.4503311258278146,
+      "Mean estimate": 0.506871803620773,
+      "Observed up": 0.48344370860927155,
+      "Count": 151
+     },
+     "Tuned": {
+      "Brier": 0.24829052047000913,
+      "Accuracy": 0.47019867549668876,
+      "Mean estimate": 0.5035025499115015,
+      "Observed up": 0.48344370860927155,
+      "Count": 151
+     },
+     "Calibrated": {
+      "Brier": 0.2508442776505522,
+      "Accuracy": 0.4966887417218543,
+      "Mean estimate": 0.5020501831686885,
+      "Observed up": 0.48344370860927155,
+      "Count": 151
+     }
+    },
+    "Above MA50 \u00b7 Normal vol": {
+     "Prior up rate": {
+      "Brier": 0.25021912751493314,
+      "Accuracy": 0.49261083743842365,
+      "Mean estimate": 0.4968477280236646,
+      "Observed up": 0.5073891625615764,
+      "Count": 203
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.25077227127129653,
+      "Accuracy": 0.5024630541871922,
+      "Mean estimate": 0.4962606648351118,
+      "Observed up": 0.5073891625615764,
+      "Count": 203
+     },
+     "Core logistic": {
+      "Brier": 0.2527930718508368,
+      "Accuracy": 0.47783251231527096,
+      "Mean estimate": 0.5046167751380316,
+      "Observed up": 0.5073891625615764,
+      "Count": 203
+     },
+     "+ Technicals": {
+      "Brier": 0.25269577074777616,
+      "Accuracy": 0.4827586206896552,
+      "Mean estimate": 0.5052971528864205,
+      "Observed up": 0.5073891625615764,
+      "Count": 203
+     },
+     "+ Regimes": {
+      "Brier": 0.2525603933504641,
+      "Accuracy": 0.4975369458128079,
+      "Mean estimate": 0.5048960978505606,
+      "Observed up": 0.5073891625615764,
+      "Count": 203
+     },
+     "Tuned": {
+      "Brier": 0.25148819863292354,
+      "Accuracy": 0.5172413793103449,
+      "Mean estimate": 0.5012111545872602,
+      "Observed up": 0.5073891625615764,
+      "Count": 203
+     },
+     "Calibrated": {
+      "Brier": 0.2522975280434795,
+      "Accuracy": 0.4876847290640394,
+      "Mean estimate": 0.5089991955724434,
+      "Observed up": 0.5073891625615764,
+      "Count": 203
+     }
+    },
+    "At or below MA50 \u00b7 High vol": {
+     "Prior up rate": {
+      "Brier": 0.250317128231083,
+      "Accuracy": 0.4715447154471545,
+      "Mean estimate": 0.4947013244453291,
+      "Observed up": 0.5284552845528455,
+      "Count": 123
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.25127003495900324,
+      "Accuracy": 0.5040650406504065,
+      "Mean estimate": 0.48499024442268907,
+      "Observed up": 0.5284552845528455,
+      "Count": 123
+     },
+     "Core logistic": {
+      "Brier": 0.2522864732282148,
+      "Accuracy": 0.4796747967479675,
+      "Mean estimate": 0.48968917419197855,
+      "Observed up": 0.5284552845528455,
+      "Count": 123
+     },
+     "+ Technicals": {
+      "Brier": 0.2513479572556225,
+      "Accuracy": 0.4878048780487805,
+      "Mean estimate": 0.4839628541115719,
+      "Observed up": 0.5284552845528455,
+      "Count": 123
+     },
+     "+ Regimes": {
+      "Brier": 0.2518905771025417,
+      "Accuracy": 0.5040650406504065,
+      "Mean estimate": 0.47528606472947577,
+      "Observed up": 0.5284552845528455,
+      "Count": 123
+     },
+     "Tuned": {
+      "Brier": 0.2515073468990474,
+      "Accuracy": 0.5203252032520326,
+      "Mean estimate": 0.4847319621599662,
+      "Observed up": 0.5284552845528455,
+      "Count": 123
+     },
+     "Calibrated": {
+      "Brier": 0.2526983168842625,
+      "Accuracy": 0.44715447154471544,
+      "Mean estimate": 0.49099217884482954,
+      "Observed up": 0.5284552845528455,
+      "Count": 123
+     }
+    },
+    "At or below MA50 \u00b7 Normal vol": {
+     "Prior up rate": {
+      "Brier": 0.2509852425464021,
+      "Accuracy": 0.4444444444444444,
+      "Mean estimate": 0.4954918242305297,
+      "Observed up": 0.5555555555555556,
+      "Count": 27
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.2495783908002025,
+      "Accuracy": 0.5185185185185185,
+      "Mean estimate": 0.49955851556877023,
+      "Observed up": 0.5555555555555556,
+      "Count": 27
+     },
+     "Core logistic": {
+      "Brier": 0.2486876676697199,
+      "Accuracy": 0.5555555555555556,
+      "Mean estimate": 0.5019604756721495,
+      "Observed up": 0.5555555555555556,
+      "Count": 27
+     },
+     "+ Technicals": {
+      "Brier": 0.242718392769653,
+      "Accuracy": 0.5555555555555556,
+      "Mean estimate": 0.5094846965909547,
+      "Observed up": 0.5555555555555556,
+      "Count": 27
+     },
+     "+ Regimes": {
+      "Brier": 0.24746894087443772,
+      "Accuracy": 0.5185185185185185,
+      "Mean estimate": 0.49585116663457796,
+      "Observed up": 0.5555555555555556,
+      "Count": 27
+     },
+     "Tuned": {
+      "Brier": 0.24963752015324656,
+      "Accuracy": 0.5185185185185185,
+      "Mean estimate": 0.4925920760513276,
+      "Observed up": 0.5555555555555556,
+      "Count": 27
+     },
+     "Calibrated": {
+      "Brier": 0.24139902944381483,
+      "Accuracy": 0.5555555555555556,
+      "Mean estimate": 0.5011926505639533,
+      "Observed up": 0.5555555555555556,
+      "Count": 27
+     }
+    }
+   }
+  },
+  "All securities": {
+   "importance": {
+    "ret1": 0.000494633903025484,
+    "ret5": 0.00018559045665723174,
+    "ret20": 0.0002808317282817754,
+    "vol20": -0.00036290118023629,
+    "trend50": 0.00012117456559208128,
+    "RSI 14": 0.0022338734906031965,
+    "MACD histogram": -2.999808688939531e-05,
+    "Bollinger %B": 0.00022010182545522682,
+    "SPY above MA50": -0.00013984268565369863,
+    "High SPY volatility": 0.00010603367725237761
+   },
+   "blocks": [
+    {
+     "Through": "2025-03-19",
+     "Prior up rate": 0.25005938499981645,
+     "Core logistic": 0.2529739346176154,
+     "+ Technicals": 0.25295487490963053,
+     "+ Regimes": 0.2547299872572063,
+     "Tuned": 0.25312989586345636,
+     "Calibrated": 0.25559620832518143
+    },
+    {
+     "Through": "2025-06-18",
+     "Prior up rate": 0.24781566444690156,
+     "Core logistic": 0.26741862457801774,
+     "+ Technicals": 0.26724356654021303,
+     "+ Regimes": 0.2702459022101692,
+     "Tuned": 0.2657906504090462,
+     "Calibrated": 0.24661616368956313
+    },
+    {
+     "Through": "2025-09-18",
+     "Prior up rate": 0.2465829861568484,
+     "Core logistic": 0.2462612293049867,
+     "+ Technicals": 0.24616873517504304,
+     "+ Regimes": 0.24608037588726303,
+     "Tuned": 0.24618526862573495,
+     "Calibrated": 0.24866257861489752
+    },
+    {
+     "Through": "2025-12-17",
+     "Prior up rate": 0.24686654964295016,
+     "Core logistic": 0.24799166780744408,
+     "+ Technicals": 0.24927164970369858,
+     "+ Regimes": 0.24950417727999508,
+     "Tuned": 0.24973257437084584,
+     "Calibrated": 0.2488424772112545
+    },
+    {
+     "Through": "2026-03-20",
+     "Prior up rate": 0.2520078165929682,
+     "Core logistic": 0.2530635030400653,
+     "+ Technicals": 0.2556190185500623,
+     "+ Regimes": 0.25624009414309373,
+     "Tuned": 0.2554484525347042,
+     "Calibrated": 0.25411398351489434
+    },
+    {
+     "Through": "2026-06-22",
+     "Prior up rate": 0.247111860182006,
+     "Core logistic": 0.24650997430794194,
+     "+ Technicals": 0.24656380818013454,
+     "+ Regimes": 0.24703017734767632,
+     "Tuned": 0.24682127173083912,
+     "Calibrated": 0.24969624169088658
+    },
+    {
+     "Through": "2026-09-21",
+     "Prior up rate": 0.2503075931971724,
+     "Core logistic": 0.2514540008313025,
+     "+ Technicals": 0.2524774277511435,
+     "+ Regimes": 0.252900915563893,
+     "Tuned": 0.2505580778704098,
+     "Calibrated": 0.25401667758351154
+    },
+    {
+     "Through": "2026-12-18",
+     "Prior up rate": 0.255091972530134,
+     "Core logistic": 0.2568082853430732,
+     "+ Technicals": 0.2578829707002059,
+     "+ Regimes": 0.2578715838815785,
+     "Tuned": 0.2575375359175718,
+     "Calibrated": 0.2567006604351506
+    }
+   ],
+   "scores": {
+    "All sessions": {
+     "Prior up rate": {
+      "Brier": 0.24948047846859964,
+      "Accuracy": 0.5240929705215419,
+      "Mean estimate": 0.5345323692557631,
+      "Observed up": 0.5263605442176871,
+      "Count": 3528
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.25126089534538787,
+      "Accuracy": 0.5144557823129252,
+      "Mean estimate": 0.5297127559919098,
+      "Observed up": 0.5263605442176871,
+      "Count": 3528
+     },
+     "Core logistic": {
+      "Brier": 0.25281015247880584,
+      "Accuracy": 0.5079365079365079,
+      "Mean estimate": 0.53297414387173,
+      "Observed up": 0.5263605442176871,
+      "Count": 3528
+     },
+     "+ Technicals": {
+      "Brier": 0.25352275643876643,
+      "Accuracy": 0.5005668934240363,
+      "Mean estimate": 0.5330576910218743,
+      "Observed up": 0.5263605442176871,
+      "Count": 3528
+     },
+     "+ Regimes": {
+      "Brier": 0.25432540169635937,
+      "Accuracy": 0.5082199546485261,
+      "Mean estimate": 0.5314976414591746,
+      "Observed up": 0.5263605442176871,
+      "Count": 3528
+     },
+     "Tuned": {
+      "Brier": 0.25315046591532603,
+      "Accuracy": 0.5102040816326531,
+      "Mean estimate": 0.5316621408950495,
+      "Observed up": 0.5263605442176871,
+      "Count": 3528
+     },
+     "Calibrated": {
+      "Brier": 0.2517806238831674,
+      "Accuracy": 0.5184240362811792,
+      "Mean estimate": 0.5412361297634641,
+      "Observed up": 0.5263605442176871,
+      "Count": 3528
+     }
+    },
+    "Above MA50 \u00b7 High vol": {
+     "Prior up rate": {
+      "Brier": 0.2477366301697918,
+      "Accuracy": 0.5496688741721855,
+      "Mean estimate": 0.5346572655916337,
+      "Observed up": 0.5449385052034059,
+      "Count": 1057
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.25110563470034625,
+      "Accuracy": 0.5184484389782403,
+      "Mean estimate": 0.5239196049725985,
+      "Observed up": 0.5449385052034059,
+      "Count": 1057
+     },
+     "Core logistic": {
+      "Brier": 0.2511343888187164,
+      "Accuracy": 0.5156102175969726,
+      "Mean estimate": 0.5280852317296376,
+      "Observed up": 0.5449385052034059,
+      "Count": 1057
+     },
+     "+ Technicals": {
+      "Brier": 0.2524608080799617,
+      "Accuracy": 0.49479659413434246,
+      "Mean estimate": 0.5275199305531688,
+      "Observed up": 0.5449385052034059,
+      "Count": 1057
+     },
+     "+ Regimes": {
+      "Brier": 0.2536319849475498,
+      "Accuracy": 0.5137180700094608,
+      "Mean estimate": 0.5227841256817699,
+      "Observed up": 0.5449385052034059,
+      "Count": 1057
+     },
+     "Tuned": {
+      "Brier": 0.252602426627578,
+      "Accuracy": 0.5080416272469253,
+      "Mean estimate": 0.524020325253224,
+      "Observed up": 0.5449385052034059,
+      "Count": 1057
+     },
+     "Calibrated": {
+      "Brier": 0.24971415756900708,
+      "Accuracy": 0.533585619678335,
+      "Mean estimate": 0.5409779053933758,
+      "Observed up": 0.5449385052034059,
+      "Count": 1057
+     }
+    },
+    "Above MA50 \u00b7 Normal vol": {
+     "Prior up rate": {
+      "Brier": 0.25024646061307637,
+      "Accuracy": 0.5158339197748065,
+      "Mean estimate": 0.5347034385606998,
+      "Observed up": 0.517945109078114,
+      "Count": 1421
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.2508877111646586,
+      "Accuracy": 0.5073891625615764,
+      "Mean estimate": 0.5344051423178037,
+      "Observed up": 0.517945109078114,
+      "Count": 1421
+     },
+     "Core logistic": {
+      "Brier": 0.25162725280230647,
+      "Accuracy": 0.5038705137227305,
+      "Mean estimate": 0.5363219813238743,
+      "Observed up": 0.517945109078114,
+      "Count": 1421
+     },
+     "+ Technicals": {
+      "Brier": 0.2521784413239033,
+      "Accuracy": 0.5010555946516537,
+      "Mean estimate": 0.5372710834269281,
+      "Observed up": 0.517945109078114,
+      "Count": 1421
+     },
+     "+ Regimes": {
+      "Brier": 0.2522964406492906,
+      "Accuracy": 0.5052779732582688,
+      "Mean estimate": 0.5374303248371544,
+      "Observed up": 0.517945109078114,
+      "Count": 1421
+     },
+     "Tuned": {
+      "Brier": 0.2518168789056797,
+      "Accuracy": 0.5073891625615764,
+      "Mean estimate": 0.5358495716748883,
+      "Observed up": 0.517945109078114,
+      "Count": 1421
+     },
+     "Calibrated": {
+      "Brier": 0.2521113947371426,
+      "Accuracy": 0.5116115411681914,
+      "Mean estimate": 0.5359234918533482,
+      "Observed up": 0.517945109078114,
+      "Count": 1421
+     }
+    },
+    "At or below MA50 \u00b7 High vol": {
+     "Prior up rate": {
+      "Brier": 0.25091052726380497,
+      "Accuracy": 0.5017421602787456,
+      "Mean estimate": 0.5340436942042186,
+      "Observed up": 0.5098722415795587,
+      "Count": 861
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.2524559263913979,
+      "Accuracy": 0.5156794425087108,
+      "Mean estimate": 0.5279135558417047,
+      "Observed up": 0.5098722415795587,
+      "Count": 861
+     },
+     "Core logistic": {
+      "Brier": 0.2574926493525038,
+      "Accuracy": 0.49709639953542395,
+      "Mean estimate": 0.5320188793455162,
+      "Observed up": 0.5098722415795587,
+      "Count": 861
+     },
+     "+ Technicals": {
+      "Brier": 0.2574495299654997,
+      "Accuracy": 0.502903600464576,
+      "Mean estimate": 0.531296134584738,
+      "Observed up": 0.5098722415795587,
+      "Count": 861
+     },
+     "+ Regimes": {
+      "Brier": 0.2585376692442617,
+      "Accuracy": 0.502903600464576,
+      "Mean estimate": 0.5295002227216645,
+      "Observed up": 0.5098722415795587,
+      "Count": 861
+     },
+     "Tuned": {
+      "Brier": 0.25643649240242483,
+      "Accuracy": 0.5110336817653891,
+      "Mean estimate": 0.5319074480966457,
+      "Observed up": 0.5098722415795587,
+      "Count": 861
+     },
+     "Calibrated": {
+      "Brier": 0.25304323219066,
+      "Accuracy": 0.5052264808362369,
+      "Mean estimate": 0.5496536085740448,
+      "Observed up": 0.5098722415795587,
+      "Count": 861
+     }
+    },
+    "At or below MA50 \u00b7 Normal vol": {
+     "Prior up rate": {
+      "Brier": 0.24695939387530105,
+      "Accuracy": 0.544973544973545,
+      "Mean estimate": 0.5347738735417393,
+      "Observed up": 0.5608465608465608,
+      "Count": 189
+     },
+     "Phase 23 ensemble": {
+      "Brier": 0.24949096673168808,
+      "Accuracy": 0.5396825396825397,
+      "Mean estimate": 0.5350280522228275,
+      "Observed up": 0.5608465608465608,
+      "Count": 189
+     },
+     "Core logistic": {
+      "Brier": 0.24974429438762108,
+      "Accuracy": 0.544973544973545,
+      "Mean estimate": 0.5394968204419148,
+      "Observed up": 0.5608465608465608,
+      "Count": 189
+     },
+     "+ Technicals": {
+      "Brier": 0.2516804240946381,
+      "Accuracy": 0.5185185185185185,
+      "Mean estimate": 0.5403745285891468,
+      "Observed up": 0.5608465608465608,
+      "Count": 189
+     },
+     "+ Regimes": {
+      "Brier": 0.2542689614457384,
+      "Accuracy": 0.5238095238095238,
+      "Mean estimate": 0.5447231474359112,
+      "Observed up": 0.5608465608465608,
+      "Count": 189
+     },
+     "Tuned": {
+      "Brier": 0.2512723487855114,
+      "Accuracy": 0.5396825396825397,
+      "Mean estimate": 0.5417989159992002,
+      "Observed up": 0.5608465608465608,
+      "Count": 189
+     },
+     "Calibrated": {
+      "Brier": 0.25509873900389596,
+      "Accuracy": 0.544973544973545,
+      "Mean estimate": 0.5442771476129261,
+      "Observed up": 0.5608465608465608,
+      "Count": 189
+     }
+    }
+   }
+  }
+ },
+ "portfolios": {
+  "Prior up rate": {
+   "Gross USD": -726.09,
+   "Fees USD": 325.62,
+   "Net USD": -1051.71,
+   "Trades": 171,
+   "Avg overnight": 0.00111959240489627,
+   "Avg intraday": -0.0021828868674367203,
+   "Halt": "2025-11-20"
+  },
+  "Phase 23 ensemble": {
+   "Gross USD": 697.77,
+   "Fees USD": 1441.69,
+   "Net USD": -743.92,
+   "Trades": 752,
+   "Avg overnight": 0.0007979808957873753,
+   "Avg intraday": 0.0003763797342896351,
+   "Halt": "2026-01-05"
+  },
+  "Core logistic": {
+   "Gross USD": -689.63,
+   "Fees USD": 331.21,
+   "Net USD": -1020.84,
+   "Trades": 182,
+   "Avg overnight": 0.00010501568018128443,
+   "Avg intraday": -0.0023688299712945116,
+   "Halt": "2025-03-10"
+  },
+  "+ Technicals": {
+   "Gross USD": -678.13,
+   "Fees USD": 306.49,
+   "Net USD": -984.62,
+   "Trades": 169,
+   "Avg overnight": 0.0014295106406653167,
+   "Avg intraday": -0.0021845406571508164,
+   "Halt": "2025-03-03"
+  },
+  "+ Regimes": {
+   "Gross USD": -603.01,
+   "Fees USD": 353.28,
+   "Net USD": -956.29,
+   "Trades": 191,
+   "Avg overnight": 0.0006989899327582239,
+   "Avg intraday": -0.0019493354057143635,
+   "Halt": "2025-03-13"
+  },
+  "Tuned": {
+   "Gross USD": -551.45,
+   "Fees USD": 419.99,
+   "Net USD": -971.44,
+   "Trades": 227,
+   "Avg overnight": -0.00010774046566530693,
+   "Avg intraday": -0.0015937422164009148,
+   "Halt": "2025-04-08"
+  },
+  "Calibrated": {
+   "Gross USD": 641.48,
+   "Fees USD": 1603.13,
+   "Net USD": -961.65,
+   "Trades": 914,
+   "Avg overnight": 0.00030181985091701485,
+   "Avg intraday": 0.0004601415128254106,
+   "Halt": "2026-02-12"
+  }
+ }
+}
