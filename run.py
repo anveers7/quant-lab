@@ -29,7 +29,9 @@ def execute(*args):
     env.update(
         MPLBACKEND="Agg",
         LOKY_MAX_CPU_COUNT="2",
-        PYTHONPATH=os.pathsep.join([str(ROOT), str(ROOT / "research")]),
+        PYTHONPATH=os.pathsep.join(
+            [str(ROOT), str(ROOT / "research"), os.environ.get("PYTHONPATH", str(ROOT))]
+        ),
     )
     if sys.platform == "darwin":
         import sklearn
@@ -43,9 +45,15 @@ def execute(*args):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "task", choices=["build", "test", "smoke", "verify", "predict"], nargs="?", default="build"
+        "task",
+        choices=["build", "test", "smoke", "verify", "predict", "forward"],
+        nargs="?",
+        default="build",
     )
     task = parser.parse_args().task
+    if task == "forward":
+        execute("forward.py")
+        return
     if task == "predict":
         if not (DATA / "replay.csv").exists():
             raise SystemExit("Missing data/replay.csv. See README.md.")

@@ -170,3 +170,57 @@ class DirectionTests(unittest.TestCase):
             if a.dataframe[0].value.loc["Random forest", "Snapshot P(up)"] >= 0.65
             else "Flat",
         )
+
+
+class ForwardTests(unittest.TestCase):
+    def test_record_and_settle(self):
+        import forward as f
+        from forward_view import metrics
+
+        cal = f.calendar()
+        rows = cal.sessions_in_range("2022-01-03", "2026-12-21")
+        prices = pd.DataFrame(100.0, index=rows, columns=f.TICKERS)
+        prices.loc["2026-12-18", "SPY"] = 102
+
+        def probs(s):
+            return dict.fromkeys(f.NAMES, 0.6)
+
+        before = pd.Timestamp("2026-12-18T06:30Z")
+        data = prices.iloc[:-2]
+        issue = f.update(pd.DataFrame(columns=f.FIELDS), data, before, cal, probs)
+        self.assertEqual(len(issue), 7)
+        self.assertTrue(issue.Actual.isna().all())
+        self.assertTrue(metrics(issue).empty)
+        again = f.update(issue, data, before, cal, lambda s: self.fail("Reissued"))
+        pd.testing.assert_frame_equal(again, issue)
+        settled = f.update(issue, prices.iloc[:-1], pd.Timestamp("2026-12-18T23:23Z"), cal, probs)
+        self.assertEqual(len(settled), 14)
+        self.assertEqual(settled.Target.iloc[-1], "2026-12-21")
+        self.assertAlmostEqual(metrics(settled).Accuracy.iloc[0], 1 / 7)
+        self.assertAlmostEqual(metrics(settled).Brier.iloc[0], (0.4**2 + 6 * 0.6**2) / 7)
+        late = f.update(issue, prices, pd.Timestamp("2026-12-21T23:23Z"), cal, probs)
+        self.assertNotIn("2026-12-21", late.Target.tolist())
+        self.assertEqual(late.Actual.iloc[0], 1)
+        with self.assertRaises(ValueError):
+            f.update(issue, data.iloc[:-1], before, cal, probs)
+        no_backfill = f.update(issue.iloc[:0], data, pd.Timestamp("2026-12-18T15:00Z"), cal, probs)
+        self.assertTrue(no_backfill.empty)
+
+    def test_ledger(self):
+        import forward as f
+
+        cal = f.calendar()
+        d = pd.read_csv(f.FILE)
+        self.assertFalse(d.duplicated(["Ticker", "Target"]).any())
+        for target, group in d.groupby("Target"):
+            self.assertEqual(set(group.Ticker), set(f.TICKERS))
+            self.assertTrue(
+                (pd.to_datetime(group.IssuedUTC, utc=True) < cal.session_open(target)).all()
+            )
+            self.assertTrue((group.AsOf == str(cal.previous_session(target).date())).all())
+            self.assertTrue(group[f.NAMES].apply(lambda col: col.between(0, 1)).all().all())
+        a = AppTest.from_string("from forward_view import show; show()", default_timeout=30).run()
+        self.assertFalse(a.exception)
+        a.selectbox[0].set_value("AAPL").run()
+        self.assertFalse(a.exception)
+        self.assertEqual(int(a.metric[1].value) + int(a.metric[2].value), d.Target.nunique())

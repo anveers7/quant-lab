@@ -10,6 +10,14 @@ A decision tree trained on the S&P 500 price index made 165 orders in three year
 
 The index excludes dividends. The seven security tests use adjusted prices and refit the model on each asset. They share market dates and several holdings. This comparison tests transfer across assets, with no claim of independent confirmation.
 
+## Daily forecasts
+
+The [daily workflow](https://github.com/anveers7/quant-lab/actions/workflows/forecast.yml) checks Yahoo Finance adjusted closes at 23:23 UTC Monday through Friday and retries at 03:23 UTC Tuesday through Saturday. GitHub may delay a run. The [forecast history](reports/forward.csv) contains model estimates and binary outcomes only. Each row is one ticker and target session. An empty Actual means pending, 1 means up, and 0 means unchanged or down.
+
+The program uses the NYSE calendar, waits until 5 pm New York time before accepting the day’s close, and requires complete, aligned histories. It refits the three models in the Predictions study and the historical up-rate baseline on a rolling five-year feed. A forecast must finish before the next session opens. Missing forecasts stay missing. The first successful update after a target closes labels its outcome once using both adjusted prices from the same download. Prior probabilities never change. A failed fetch leaves the previous report in place.
+
+Run `python run.py forward` locally with the project dependencies to refresh the local CSV. No brokerage credentials or account database are used. The historical Predictions sample is excluded from the forward scorecard.
+
 ## Predictions
 
 Select **Predictions** to compare logistic regression, random forest and XGBoost for each of the seven securities. This is a historical next-session forecast from the December 16, 2026 close. Market watch does not update it. The threshold slider changes the hypothetical long or flat position only.

@@ -523,11 +523,15 @@ def main():
     if page == "Research":
         view = st.segmented_control(
             "Dashboard",
-            ["Backtests", "Market watch", "Predictions"],
+            ["Backtests", "Market watch", "Predictions", "Daily forecasts"],
             default="Backtests",
             label_visibility="collapsed",
         )
-        if view == "Predictions":
+        if view == "Daily forecasts":
+            from forward_view import show
+
+            show()
+        elif view == "Predictions":
             from predictions import show
 
             show()
