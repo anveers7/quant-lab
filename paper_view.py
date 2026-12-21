@@ -28,13 +28,13 @@ def show():
         created = pd.Timestamp(pending["created"]).tz_convert("America/Toronto")
         orders = pending["orders"]
         total = sum(orders.values())
+        allocation = " · ".join(f"{t}  ${value:,.2f}" for t, value in orders.items()) or "Cash only"
         st.subheader(f"Session plan · {day:%d %b %Y}")
-        st.caption(
-            f"Locked {created:%d %b at %H:%M %Z} · Pending settlement · {len(orders)} planned positions"
-        )
+        st.caption(f"Locked {created:%d %b at %H:%M %Z} · Pending settlement")
         now = pd.Timestamp.now(tz="America/Toronto")
         if now.date() > day.date() or (now.date() == day.date() and now.hour >= 17):
             st.warning("The planned session has ended. Waiting for a verified closing update.")
+        st.markdown(f"**{allocation}**")
         st.write(
             f"**${total:,.2f}** allocated · **${state['capital'] - total:,.2f}** unallocated before fees"
         )
